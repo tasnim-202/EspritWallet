@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.AdminDigitalChequeController"
+      spacing="20" styleClass="content-area" VBox.vgrow="ALWAYS"
+      style="-fx-background-color: #F8FAFC;">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+    <VBox spacing="5">
+        <Label text="Validation des Virements Digitaux" style="-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #1E293B;"/>
+        <Label text="Approuvez ou rejetez les demandes d'encaissement vers une banque externe" style="-fx-text-fill: #64748B; -fx-font-size: 14px;"/>
+    </VBox>
+
+    <TableView fx:id="digitalChequesTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
+        <columns>
+            <TableColumn fx:id="colNumber" text="N° Chèque" prefWidth="130"/>
+            <TableColumn fx:id="colAmount" text="Montant (TND)" prefWidth="120"/>
+            <TableColumn fx:id="colSender" text="Émetteur" prefWidth="120"/>
+            <TableColumn fx:id="colIban" text="IBAN Cible" prefWidth="200"/>
+            <TableColumn fx:id="colDate" text="Date Demande" prefWidth="150"/>
+            <TableColumn fx:id="colStatus" text="Statut" prefWidth="110"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="180"/>
+        </columns>
+        <placeholder>
+            <Label text="Aucune demande de virement bancaire en attente." styleClass="table-placeholder"/>
+        </placeholder>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="↺ Actualiser" onAction="#handleRefresh" styleClass="secondary-button" prefHeight="36"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<!--
+    AdminDashboard.fxml – Admin panel with user management + account management.
+    Visually distinct from User Dashboard (admin accent colors).
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.espritwallet.controller.AdminDashboardController"
+            prefWidth="1150" prefHeight="750"
+            styleClass="root-pane">
+
+    <!-- ═══════════ LEFT SIDEBAR (ADMIN) ═══════════ -->
+    <left>
+        <VBox styleClass="admin-sidebar" prefWidth="250" spacing="15">
+            <padding><Insets top="25" right="18" bottom="25" left="18"/></padding>
+
+            <Label text="🛡️ ADMIN PANEL" styleClass="admin-sidebar-title"/>
+            <Separator styleClass="sidebar-sep"/>
+
+            <!-- Admin info -->
+            <VBox alignment="CENTER" spacing="8" styleClass="admin-user-card">
+                <padding><Insets top="12" right="10" bottom="12" left="10"/></padding>
+                <StackPane alignment="CENTER">
+                    <Circle radius="30" styleClass="admin-avatar-circle"/>
+                    <ImageView fx:id="adminProfileImage" fitWidth="60" fitHeight="60"
+                               preserveRatio="true"/>
+                </StackPane>
+                <Label fx:id="adminNameLabel" text="Admin" styleClass="admin-name"/>
+                <Label text="ADMINISTRATEUR" styleClass="admin-role-badge"/>
+            </VBox>
+
+            <!-- Navigation -->
+            <Button fx:id="navUsersBtn" text="👥  Utilisateurs" styleClass="admin-nav-btn active"
+                    onAction="#showUsersTab" maxWidth="210" prefHeight="36"/>
+            <Button fx:id="navAccountsBtn" text="🏦  Comptes" styleClass="admin-nav-btn"
+                    onAction="#showAccountsTab" maxWidth="210" prefHeight="36"/>
+            <Button fx:id="navCreditsBtn" text="💰  Crédits" styleClass="admin-nav-btn"
+                    onAction="#showCreditsTab" maxWidth="210" prefHeight="36"/>
+            <Button fx:id="navChequesBtn" text="💳  Chèques" styleClass="admin-nav-btn"
+                    onAction="#showChequesTab" maxWidth="210" prefHeight="36"/>
+            <Button fx:id="navDigitalChequesBtn" text="🚀  Virements Digitaux" styleClass="admin-nav-btn"
+                    onAction="#showDigitalChequesTab" maxWidth="210" prefHeight="36"/>
+            <Button fx:id="navComplaintsBtn" text="📢  Réclamations" styleClass="admin-nav-btn"
+                    onAction="#showComplaintsTab" maxWidth="210" prefHeight="36"/>
+            <Button text="⚙️  Paramètres" styleClass="admin-nav-btn"
+                    onAction="#goToProfileSettings" maxWidth="210" prefHeight="36"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="🚪  Déconnexion" styleClass="logout-button"
+                    onAction="#handleLogout" maxWidth="210" prefHeight="36"/>
+        </VBox>
+    </left>
+
+    <!-- ═══════════ CENTER CONTENT ═══════════ -->
+    <center>
+        <StackPane fx:id="contentStack" styleClass="content-area">
+            <padding><Insets top="22" right="28" bottom="22" left="28"/></padding>
+
+            <!-- ═══ USERS TAB ═══ -->
+            <VBox fx:id="usersPane" spacing="16">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                     <Label text="Gestion des Utilisateurs" styleClass="page-title"/>
+                     <Region HBox.hgrow="ALWAYS"/>
+                     <Button text="＋ Ajouter Utilisateur" styleClass="accent-button"
+                             onAction="#handleAddUser" prefHeight="36"/>
+                 </HBox>
+
+                 <!-- SEARCH & FILTER BAR -->
+                 <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-bar">
+                     <!-- Search Bar -->
+                     <HBox alignment="CENTER_LEFT" styleClass="search-box" HBox.hgrow="ALWAYS" maxWidth="400">
+                         <Label text="🔍" styleClass="search-icon"/>
+                         <TextField fx:id="searchField" promptText="Rechercher par nom, email..." styleClass="search-input" HBox.hgrow="ALWAYS"/>
+                     </HBox>
+
+                     <Region HBox.hgrow="ALWAYS"/>
+
+                     <!-- Filters -->
+                     <ComboBox fx:id="roleFilterCombo" promptText="Rôle" styleClass="filter-combo" prefWidth="120"/>
+                     <ComboBox fx:id="statusFilterCombo" promptText="Statut" styleClass="filter-combo" prefWidth="120"/>
+
+                     <!-- Reset -->
+                     <Button text="↺" styleClass="reset-button" onAction="#handleResetFilters">
+                         <tooltip><Tooltip text="Réinitialiser les filtres"/></tooltip>
+                     </Button>
+                 </HBox>
+
+                <TableView fx:id="usersTable" styleClass="modern-table"
+                           VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colUserId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colUserName" text="Nom Complet" prefWidth="160"/>
+                        <TableColumn fx:id="colUserEmail" text="Email" prefWidth="200"/>
+                        <TableColumn fx:id="colUserPhone" text="Téléphone" prefWidth="120"/>
+                        <TableColumn fx:id="colUserRole" text="Rôle" prefWidth="80"/>
+                        <TableColumn fx:id="colUserStatus" text="Statut" prefWidth="100"/>
+                        <TableColumn fx:id="colUserVerified" text="Email Vérifié" prefWidth="100"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucun utilisateur trouvé." styleClass="table-placeholder"/>
+                    </placeholder>
+                </TableView>
+
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button text="✏️ Modifier" styleClass="secondary-button"
+                            onAction="#handleEditUser" prefHeight="34"/>
+                    <Button text="🔑 Réinitialiser MDP" styleClass="secondary-button"
+                            onAction="#handleResetPassword" prefHeight="34"/>
+                    <Button text="🗑️ Supprimer" styleClass="danger-button"
+                            onAction="#handleDeleteUser" prefHeight="34"/>
+                </HBox>
+            </VBox>
+
+            <!-- ═══ ACCOUNTS TAB ═══ -->
+            <VBox fx:id="accountsPane" spacing="16" visible="false">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="Gestion des Comptes" styleClass="page-title"/>
+                </HBox>
+
+                <TableView fx:id="allAccountsTable" styleClass="modern-table"
+                           VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colAccId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colAccNumber" text="N° Compte" prefWidth="140"/>
+                        <TableColumn fx:id="colAccOwner" text="Propriétaire" prefWidth="160"/>
+                        <TableColumn fx:id="colAccType" text="Type" prefWidth="100"/>
+                        <TableColumn fx:id="colAccBalance" text="Solde (TND)" prefWidth="130"/>
+                        <TableColumn fx:id="colAccStatus" text="Statut" prefWidth="100"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucun compte trouvé." styleClass="table-placeholder"/>
+                    </placeholder>
+                </TableView>
+
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button text="✅ Activer" styleClass="primary-button"
+                            onAction="#handleActivateAccount" prefHeight="34"/>
+                    <Button text="🚫 Bloquer" styleClass="danger-button"
+                            onAction="#handleSuspendAccount" prefHeight="34"/>
+                </HBox>
+            </VBox>
+            <!-- ═══ CREDITS TAB ═══ -->
+            <VBox fx:id="creditsPane" spacing="16" visible="false">
+                <!-- Content will be loaded dynamically -->
+            </VBox>
+
+            <!-- ═══ CHEQUES TAB ═══ -->
+            <VBox fx:id="chequesPane" spacing="16" visible="false">
+                <!-- Content will be loaded dynamically using showChequesTab() -->
+            </VBox>
+
+            <!-- ═══ COMPLAINTS TAB ═══ -->
+            <VBox fx:id="complaintsPane" spacing="16" visible="false">
+                <!-- Content will be loaded dynamically using showComplaintsTab() -->
+            </VBox>
+
+            <!-- ═══ DIGITAL CHEQUES TAB ═══ -->
+            <VBox fx:id="digitalChequesPane" spacing="16" visible="false">
+                <!-- Content will be loaded dynamically -->
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

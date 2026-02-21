@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    OtpVerification.fxml – OTP code entry screen.
+    Used for email verification after sign-up and 2FA on login.
+-->
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.espritwallet.controller.OtpVerificationController"
+            prefWidth="900" prefHeight="600"
+            styleClass="root-pane">
+
+    <HBox AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- ═══════════ LEFT BRANDING PANEL ═══════════ -->
+        <VBox styleClass="brand-panel" alignment="CENTER" spacing="20"
+              HBox.hgrow="ALWAYS" minWidth="380">
+            <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+            <Label text="🔐" styleClass="brand-icon"/>
+            <Label text="ESPRIT WALLET" styleClass="brand-title"/>
+            <Label text="Vérification" styleClass="brand-subtitle"/>
+            <Label text="Un code de vérification a été envoyé à votre adresse email."
+                   styleClass="brand-desc" wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- ═══════════ RIGHT OTP FORM ═══════════ -->
+        <VBox styleClass="form-panel" alignment="CENTER" spacing="20"
+              HBox.hgrow="ALWAYS" minWidth="420">
+            <padding><Insets top="50" right="60" bottom="50" left="60"/></padding>
+
+            <Label text="Entrez le code OTP" styleClass="form-title"/>
+
+            <Label fx:id="infoLabel" text="Un code à 6 chiffres a été envoyé à votre email."
+                   styleClass="form-desc" wrapText="true" textAlignment="CENTER"/>
+
+            <!-- OTP code input -->
+            <VBox spacing="6" maxWidth="280" alignment="CENTER">
+                <Label text="Code de vérification" styleClass="field-label"/>
+                <TextField fx:id="otpField" promptText="000000"
+                           styleClass="modern-input otp-input" alignment="CENTER"
+                           maxWidth="200"/>
+            </VBox>
+
+            <!-- Error label -->
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"
+                   textAlignment="CENTER" maxWidth="320"/>
+
+            <!-- Success label -->
+            <Label fx:id="successLabel" styleClass="success-label" wrapText="true"
+                   textAlignment="CENTER" maxWidth="320"/>
+
+            <!-- Verify button -->
+            <Button fx:id="verifyBtn" text="Vérifier" styleClass="primary-button"
+                    onAction="#handleVerify" maxWidth="280" prefHeight="42"/>
+
+            <!-- Resend link -->
+            <Hyperlink fx:id="resendLink" text="Renvoyer le code"
+                       styleClass="accent-link" onAction="#handleResend"/>
+
+            <!-- Back to login link -->
+            <Hyperlink fx:id="backLink" text="← Retour à la connexion"
+                       styleClass="accent-link" onAction="#goToLogin"/>
+        </VBox>
+    </HBox>
+</AnchorPane>

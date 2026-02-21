@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.ComplaintFormController"
+      spacing="16" prefWidth="500" prefHeight="450" styleClass="dialog-pane">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Nouvelle Réclamation" styleClass="form-title"/>
+    <Label text="Veuillez décrire le problème rencontré." styleClass="form-desc"/>
+
+    <GridPane vgap="12" hgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Catégorie :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="categoryCombo" maxWidth="Double.MAX_VALUE" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Priorité :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="priorityCombo" maxWidth="Double.MAX_VALUE" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Sujet :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="titleField" promptText="Bref résumé du problème" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Description :" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+        <TextArea fx:id="descArea" promptText="Détails complets..." prefRowCount="5" wrapText="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler" styleClass="secondary-button" onAction="#handleCancel"/>
+        <Button text="Envoyer" styleClass="primary-button" onAction="#handleSubmit"/>
+    </HBox>
+
+</VBox>

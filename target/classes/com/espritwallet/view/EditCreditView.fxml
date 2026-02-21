@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.EditCreditController"
+      spacing="15" styleClass="form-container" minWidth="600">
+    
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label text="Modifier crédit" styleClass="form-title"/>
+        <Label text="Modifier Utilisateur + Dossier + Crédit" styleClass="muted-label"/>
+    </VBox>
+
+    <Separator/>
+
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+        <GridPane hgap="15" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150" prefWidth="180"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- User Info -->
+            <Label text="Nom" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="nomField" promptText="Nom" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Prénom" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="prenomField" promptText="Prénom" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Email" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="emailField" promptText="Email" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Revenu" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="revenuField" promptText="Ex: 5000" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Separator GridPane.rowIndex="4" GridPane.columnSpan="2"/>
+
+            <!-- Dossier Info -->
+            <Label text="Num dossier" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <TextField fx:id="numDossierField" promptText="Ex: 4" GridPane.rowIndex="5" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Montant crédit" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <TextField fx:id="montantField" promptText="Ex: 78000" GridPane.rowIndex="6" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Taux d'intérêt (%)" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+            <TextField fx:id="tauxField" promptText="Ex: 13.6" GridPane.rowIndex="7" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Durée (mois)" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+            <TextField fx:id="dureeField" promptText="Ex: 48" GridPane.rowIndex="8" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Statut dossier" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="dossierStatutCombo" maxWidth="Infinity" GridPane.rowIndex="9" GridPane.columnIndex="1" styleClass="combo-box"/>
+
+        </GridPane>
+    </ScrollPane>
+
+    <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" visible="false"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#onCancel" styleClass="secondary-button"/>
+        <Button text="Enregistrer" onAction="#onSave" styleClass="primary-button"/>
+    </HBox>
+
+</VBox>

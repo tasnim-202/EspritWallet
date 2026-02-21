@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.CreditRequestController"
+      spacing="15" styleClass="form-container" minWidth="600">
+    
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label text="Nouvelle demande de crédit" styleClass="form-title"/>
+        <Label text="Créer Utilisateur + Dossier + Crédit" styleClass="muted-label"/>
+    </VBox>
+
+    <Separator/>
+
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+        <GridPane hgap="15" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150" prefWidth="180"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- User Info -->
+            <Label text="Nom" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="nomField" promptText="Nom" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Prénom" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="prenomField" promptText="Prénom" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Email" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="emailField" promptText="Email" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Revenu (mensuel)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="revenuField" promptText="Ex: 5000" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Separator GridPane.rowIndex="4" GridPane.columnSpan="2"/>
+
+            <!-- Dossier Info -->
+            <Label text="Num dossier" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <TextField fx:id="numDossierField" promptText="Ex: 4" GridPane.rowIndex="5" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Montant crédit" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <TextField fx:id="montantField" promptText="Ex: 78000" GridPane.rowIndex="6" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Taux d'intérêt (%)" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+            <TextField fx:id="tauxField" promptText="Ex: 13.6" GridPane.rowIndex="7" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Durée (mois)" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+            <TextField fx:id="dureeField" promptText="Ex: 48" GridPane.rowIndex="8" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Statut dossier" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="dossierStatutCombo" maxWidth="Infinity" GridPane.rowIndex="9" GridPane.columnIndex="1" styleClass="combo-box"/>
+
+            <Separator GridPane.rowIndex="10" GridPane.columnSpan="2"/>
+
+            <!-- Optional Echeance -->
+            <Label text="(Optionnel) 1ère échéance" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dateEcheancePicker" maxWidth="Infinity" GridPane.rowIndex="11" GridPane.columnIndex="1" styleClass="date-picker"/>
+
+            <Label text="Statut échéance" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="statutEcheanceCombo" maxWidth="Infinity" GridPane.rowIndex="12" GridPane.columnIndex="1" styleClass="combo-box"/>
+
+            <Separator GridPane.rowIndex="13" GridPane.columnSpan="2"/>
+
+            <!-- Optional Payment -->
+            <Label text="(Optionnel) Paiement - date" GridPane.rowIndex="14" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="paiementDatePicker" maxWidth="Infinity" GridPane.rowIndex="14" GridPane.columnIndex="1" styleClass="date-picker"/>
+
+            <Label text="Paiement - montant" GridPane.rowIndex="15" GridPane.columnIndex="0"/>
+            <TextField fx:id="paiementMontantField" promptText="Ex: 12000" GridPane.rowIndex="15" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+            <Label text="Mode paiement" GridPane.rowIndex="16" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="modePaiementCombo" maxWidth="Infinity" GridPane.rowIndex="16" GridPane.columnIndex="1" styleClass="combo-box"/>
+
+            <Separator GridPane.rowIndex="17" GridPane.columnSpan="2"/>
+
+            <!-- Optional Retard -->
+            <Label text="(Optionnel) Retard - nb jours" GridPane.rowIndex="18" GridPane.columnIndex="0"/>
+            <TextField fx:id="retardNbJoursField" promptText="Ex: 5" GridPane.rowIndex="18" GridPane.columnIndex="1" styleClass="modern-input"/>
+            
+            <Label text="Simulation Mensualité:" GridPane.rowIndex="19" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+            <Label fx:id="simulationLabel" text="0.00 TND" GridPane.rowIndex="19" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+        </GridPane>
+    </ScrollPane>
+
+    <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" visible="false"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" styleClass="secondary-button"/>
+        <Button text="Enregistrer" onAction="#handleSubmit" styleClass="primary-button"/>
+    </HBox>
+
+</VBox>

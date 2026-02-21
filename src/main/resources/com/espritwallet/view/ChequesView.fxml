@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.ChequeController"
+      spacing="24" styleClass="content-area" VBox.vgrow="ALWAYS">
+    <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <VBox spacing="4">
+            <Label text="Mes Chèques" styleClass="page-title" style="-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #1A202C;"/>
+            <Label text="Gérez vos chèques émis et reçus en toute sécurité" style="-fx-text-fill: #718096; -fx-font-size: 14px;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="10" alignment="CENTER">
+            <Button fx:id="sentTab" text="Émis" onAction="#handleSentTab" styleClass="tab-toggle-btn" prefWidth="100"/>
+            <Button fx:id="receivedTab" text="Reçus" onAction="#handleReceivedTab" styleClass="tab-toggle-btn" prefWidth="100"/>
+        </HBox>
+        <Button text="＋ Nouveau Chèque" styleClass="accent-button" onAction="#handleNewCheque" prefHeight="40"/>
+    </HBox>
+
+    <!-- KPI Cards Section -->
+    <HBox spacing="20" alignment="CENTER">
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <Label text="📤 TOTAL ÉMIS" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 11px; -fx-font-weight: 700;"/>
+            <Label fx:id="totalSentLabel" text="0" styleClass="kpi-value" style="-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #2D3748;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <Label text="📥 TOTAL REÇUS" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 11px; -fx-font-weight: 700;"/>
+            <Label fx:id="totalReceivedLabel" text="0" styleClass="kpi-value-success" style="-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #10B981;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <Label text="⏳ EN ATTENTE" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 11px; -fx-font-weight: 700;"/>
+            <Label fx:id="pendingChequesLabel" text="0" styleClass="kpi-value-warning" style="-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #F59E0B;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <Label text="🏦 INTERBANCAIRE" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 11px; -fx-font-weight: 700;"/>
+            <Label fx:id="interbankChequesLabel" text="0" styleClass="kpi-value-accent" style="-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #3B82F6;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Filters Section -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-bar" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 10;">
+        <HBox alignment="CENTER_LEFT" styleClass="search-box" HBox.hgrow="ALWAYS" maxWidth="350" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-padding: 0 10;">
+            <Label text="🔍" style="-fx-text-fill: #A0AEC0;"/>
+            <TextField fx:id="searchField" promptText="Rechercher par numéro ou IBAN..." styleClass="search-input" HBox.hgrow="ALWAYS" style="-fx-background-color: transparent; -fx-padding: 8;"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filterCombo" promptText="Statut" prefWidth="130" styleClass="filter-combo"/>
+        <ComboBox fx:id="filterBank" promptText="Type" prefWidth="130" styleClass="filter-combo"/>
+        <DatePicker fx:id="filterDateFrom" promptText="De" prefWidth="120" styleClass="filter-date"/>
+        <DatePicker fx:id="filterDateTo" promptText="À" prefWidth="120" styleClass="filter-date"/>
+        <Button text="↺" onAction="#handleRefresh" styleClass="reset-button" prefHeight="35"/>
+    </HBox>
+
+    <!-- Table Section -->
+    <TableView fx:id="chequeTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
+        <columns>
+            <TableColumn fx:id="colNumero" text="N° Chèque" prefWidth="140"/>
+            <TableColumn fx:id="colBeneficiaire" text="Bénéficiaire (IBAN)" prefWidth="180"/>
+            <TableColumn fx:id="colMontant" text="Montant (TND)" prefWidth="120"/>
+            <TableColumn fx:id="colDate" text="Émission" prefWidth="110"/>
+            <TableColumn fx:id="colDateEcheance" text="Échéance" prefWidth="110"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
+            <TableColumn fx:id="colClearing" text="Clearing" prefWidth="130"/>
+            <TableColumn fx:id="colValidation" text="Traitement" prefWidth="140"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="160" style="-fx-alignment: CENTER;"/>
+        </columns>
+        <placeholder>
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="📉 Aucun chèque trouvé" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #718096;"/>
+                <Label text="Modifiez vos filtres ou créez un nouveau chèque" style="-fx-text-fill: #A0AEC0;"/>
+            </VBox>
+        </placeholder>
+    </TableView>
+
+    <!-- Footer Stats -->
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Label fx:id="statusLabel" text="Total: 0 chèques affichés" style="-fx-text-fill: #718096; -fx-font-weight: 600;"/>
+    </HBox>
+</VBox>

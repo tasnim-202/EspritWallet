@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.AdminChequeController"
+      spacing="24" styleClass="content-area" VBox.vgrow="ALWAYS">
+    <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+
+    <!-- Header Section — admin has NO add-cheque button -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <VBox spacing="4">
+            <Label text="Administration des Chèques" styleClass="page-title" style="-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #1A202C;"/>
+            <Label text="Validation et traitement des opérations de chèques — créaton réservée aux utilisateurs" style="-fx-text-fill: #718096; -fx-font-size: 13px;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="10" alignment="CENTER">
+            <!-- NOTE: Admin cannot add cheques. Only the "Refresh" button is here. -->
+            <Button text="↺ Actualiser" onAction="#handleRefresh" styleClass="secondary-button" prefHeight="40"/>
+        </HBox>
+    </HBox>
+
+    <!-- KPI Cards Section (Admin) -->
+    <HBox spacing="16" alignment="CENTER">
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4); -fx-border-left-color: #2D3748; -fx-border-left-width: 4;">
+            <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+            <Label text="🧾 TOTAL CHÈQUES" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 10px; -fx-font-weight: 800;"/>
+            <Label fx:id="totalChequesLabel" text="0" styleClass="kpi-value" style="-fx-font-size: 22px; -fx-font-weight: 800;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4); -fx-border-left-color: #10B981; -fx-border-left-width: 4;">
+            <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+            <Label text="🏠 INTERNES" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 10px; -fx-font-weight: 800;"/>
+            <Label fx:id="internalLabel" text="0" styleClass="kpi-value-success" style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #10B981;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4); -fx-border-left-color: #3B82F6; -fx-border-left-width: 4;">
+            <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+            <Label text="🏦 INTERBANCAIRES" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 10px; -fx-font-weight: 800;"/>
+            <Label fx:id="interbankLabel" text="0" styleClass="kpi-value-accent" style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #3B82F6;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4); -fx-border-left-color: #F59E0B; -fx-border-left-width: 4;">
+            <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+            <Label text="⏳ CLEARING PENDING" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 10px; -fx-font-weight: 800;"/>
+            <Label fx:id="pendingClearingLabel" text="0" styleClass="kpi-value-warning" style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #F59E0B;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4); -fx-border-left-color: #EF4444; -fx-border-left-width: 4;">
+            <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+            <Label text="❌ ÉCHOUÉS" styleClass="kpi-label" style="-fx-text-fill: #718096; -fx-font-size: 10px; -fx-font-weight: 800;"/>
+            <Label fx:id="failedLabel" text="0" styleClass="kpi-value-danger" style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #EF4444;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Admin Filters -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-bar" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 10;">
+        <HBox alignment="CENTER_LEFT" styleClass="search-box" HBox.hgrow="ALWAYS" maxWidth="350" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-padding: 0 10;">
+            <Label text="🔍" style="-fx-text-fill: #A0AEC0;"/>
+            <TextField fx:id="searchField" promptText="Rechercher par numéro, IBAN, ID..." styleClass="search-input" HBox.hgrow="ALWAYS" style="-fx-background-color: transparent; -fx-padding: 8;"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filterStatut" promptText="Statut" prefWidth="130" styleClass="filter-combo"/>
+        <ComboBox fx:id="filterClearing" promptText="Clearing" prefWidth="130" styleClass="filter-combo"/>
+        <DatePicker fx:id="filterDateFrom" promptText="De" prefWidth="120" styleClass="filter-date"/>
+        <DatePicker fx:id="filterDateTo" promptText="À" prefWidth="120" styleClass="filter-date"/>
+    </HBox>
+
+    <!-- Admin Table -->
+    <TableView fx:id="adminChequeTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
+        <columns>
+            <TableColumn fx:id="colNum" text="N° Chèque" prefWidth="130"/>
+            <TableColumn fx:id="colSender" text="ID Émetteur" prefWidth="90"/>
+            <TableColumn fx:id="colIban" text="Destinataire (IBAN)" prefWidth="170"/>
+            <TableColumn fx:id="colAmount" text="Montant (TND)" prefWidth="110"/>
+            <TableColumn fx:id="colDate" text="Date Émission" prefWidth="110"/>
+            <TableColumn fx:id="colStatus" text="Statut" prefWidth="100"/>
+            <TableColumn fx:id="colClearing" text="Clearing" prefWidth="120"/>
+            <TableColumn fx:id="colActions" text="Actions Admin" prefWidth="160" style="-fx-alignment: CENTER;"/>
+        </columns>
+        <placeholder>
+            <Label text="Aucun chèque en attente de traitement." styleClass="table-placeholder"/>
+        </placeholder>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Label fx:id="statusLabel" text="Total: 0 chèques affichés" style="-fx-text-fill: #718096; -fx-font-weight: 600;"/>
+    </HBox>
+</VBox>

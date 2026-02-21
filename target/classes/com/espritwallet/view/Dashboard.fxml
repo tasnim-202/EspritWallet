@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<!--
+    Dashboard.fxml – User Dashboard (v2).
+    Sidebar with profile + nav, summary cards, accounts table, CRUD, profile settings link.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.espritwallet.controller.DashboardController"
+            fx:id="rootPane"
+            prefWidth="1050" prefHeight="700"
+            styleClass="root-pane">
+
+    <!-- ═══════════ LEFT SIDEBAR ═══════════ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240" spacing="15">
+            <padding><Insets top="25" right="18" bottom="25" left="18"/></padding>
+
+            <Label text="💳 ESPRIT WALLET" styleClass="sidebar-title"/>
+            <Separator styleClass="sidebar-sep"/>
+
+            <!-- User info section -->
+            <VBox alignment="CENTER" spacing="8" styleClass="user-card">
+                <padding><Insets top="12" right="10" bottom="12" left="10"/></padding>
+                <StackPane alignment="CENTER">
+                    <Circle radius="32" styleClass="avatar-circle-small"/>
+                    <ImageView fx:id="profileImage" fitWidth="64" fitHeight="64"
+                               preserveRatio="true"/>
+                </StackPane>
+                <Label fx:id="userNameLabel" text="Utilisateur" styleClass="user-name"/>
+                <Label fx:id="userEmailLabel" text="email@esprit.tn" styleClass="user-email"/>
+                <Label fx:id="roleLabel" text="USER" styleClass="role-badge"/>
+            </VBox>
+
+            <!-- Navigation -->
+            <Button text="📊  Tableau de Bord" styleClass="sidebar-nav-btn active"
+                    onAction="#handleDashboard" maxWidth="200" prefHeight="36"/>
+            <Button text="💳  Cartes" styleClass="sidebar-nav-btn"
+                    onAction="#handleCartes" maxWidth="200" prefHeight="36"/>
+            <Button text="📝  Chèques" styleClass="sidebar-nav-btn"
+                    onAction="#handleCheques" maxWidth="200" prefHeight="36"/>
+            <Button text="💰  Crédits" styleClass="sidebar-nav-btn"
+                    onAction="#handleCredits" maxWidth="200" prefHeight="36"/>
+            <Button text="🚀  Encaisser Digital" styleClass="sidebar-nav-btn"
+                    onAction="#handleDigitalRedemption" maxWidth="200" prefHeight="36"/>
+            <Button text="📢  Réclamations" styleClass="sidebar-nav-btn"
+                    onAction="#handleComplaints" maxWidth="200" prefHeight="36"/>
+            <Button text="⚙️  Paramètres" styleClass="sidebar-nav-btn"
+                    onAction="#goToSettings" maxWidth="200" prefHeight="36"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Logout -->
+            <Button fx:id="logoutBtn" text="🚪  Déconnexion" styleClass="logout-button"
+                    onAction="#handleLogout" maxWidth="200" prefHeight="36"/>
+        </VBox>
+    </left>
+
+    <!-- ═══════════ CENTER CONTENT ═══════════ -->
+    <center>
+        <VBox fx:id="dashboardContent" spacing="18" styleClass="content-area">
+            <padding><Insets top="22" right="28" bottom="22" left="28"/></padding>
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="Tableau de Bord" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="addAccountBtn" text="＋ Nouveau Compte"
+                        styleClass="accent-button" onAction="#handleAddAccount"
+                        prefHeight="36"/>
+            </HBox>
+
+            <!-- Summary Cards -->
+            <HBox fx:id="cardsContainer" spacing="16" alignment="CENTER">
+                <VBox styleClass="summary-card" HBox.hgrow="ALWAYS"
+                      alignment="CENTER" spacing="6" minWidth="170">
+                    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                    <Label text="💰" styleClass="card-icon"/>
+                    <Label text="Solde Total" styleClass="card-label"/>
+                    <Label fx:id="totalBalanceLabel" text="0.00 TND" styleClass="card-value"/>
+                </VBox>
+                <VBox styleClass="summary-card" HBox.hgrow="ALWAYS"
+                      alignment="CENTER" spacing="6" minWidth="170">
+                    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                    <Label text="🏦" styleClass="card-icon"/>
+                    <Label text="Comptes" styleClass="card-label"/>
+                    <Label fx:id="accountCountLabel" text="0" styleClass="card-value"/>
+                </VBox>
+                <VBox styleClass="summary-card" HBox.hgrow="ALWAYS"
+                      alignment="CENTER" spacing="6" minWidth="170">
+                    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                    <Label text="✅" styleClass="card-icon"/>
+                    <Label text="Comptes Actifs" styleClass="card-label"/>
+                    <Label fx:id="activeCountLabel" text="0" styleClass="card-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Accounts Table -->
+            <Label text="Mes Comptes" styleClass="section-title"/>
+
+            <TableView fx:id="accountsTable" styleClass="modern-table"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNumber" text="N° Compte" prefWidth="160">
+                        <cellValueFactory><PropertyValueFactory property="accountNumber"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="120">
+                        <cellValueFactory><PropertyValueFactory property="accountType"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colBalance" text="Solde (TND)" prefWidth="140">
+                        <cellValueFactory><PropertyValueFactory property="balance"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colStatus" text="Statut" prefWidth="110">
+                        <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+                    </TableColumn>
+                </columns>
+                <placeholder>
+                    <Label text="Aucun compte trouvé. Créez votre premier compte !"
+                           styleClass="table-placeholder"/>
+                </placeholder>
+            </TableView>
+
+            <!-- Action buttons -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="editBtn" text="✏️ Modifier" styleClass="secondary-button"
+                        onAction="#handleEditAccount" prefHeight="34"/>
+                <Button fx:id="deleteBtn" text="🗑️ Supprimer" styleClass="danger-button"
+                        onAction="#handleDeleteAccount" prefHeight="34"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

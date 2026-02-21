@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<!--
+    SignUp.fxml – ESPRIT WALLET registration screen (v2).
+    Uses full_name, phone, strong password validation.
+-->
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.espritwallet.controller.SignUpController"
+            prefWidth="900" prefHeight="680"
+            styleClass="root-pane">
+
+    <HBox AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- ═══════════ LEFT BRANDING PANEL ═══════════ -->
+        <VBox styleClass="brand-panel" alignment="CENTER" spacing="20"
+              HBox.hgrow="ALWAYS" minWidth="320">
+            <padding><Insets top="40" right="30" bottom="40" left="30"/></padding>
+
+            <Label text="💳" styleClass="brand-icon"/>
+            <Label text="ESPRIT WALLET" styleClass="brand-title"/>
+            <Label text="Créer votre compte" styleClass="brand-subtitle"/>
+            <Label text="Rejoignez la communauté ESPRIT et gérez vos comptes en toute sécurité."
+                   styleClass="brand-desc" wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- ═══════════ RIGHT SIGN-UP FORM ═══════════ -->
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll"
+                    HBox.hgrow="ALWAYS">
+            <VBox styleClass="form-panel" alignment="TOP_CENTER" spacing="12">
+                <padding><Insets top="25" right="50" bottom="25" left="50"/></padding>
+
+                <Label text="Inscription" styleClass="form-title"/>
+
+                <!-- Profile image preview -->
+                <StackPane alignment="CENTER" styleClass="avatar-container">
+                    <Circle radius="45" styleClass="avatar-circle"/>
+                    <ImageView fx:id="profilePreview" fitWidth="90" fitHeight="90"
+                               preserveRatio="true" styleClass="avatar-image"/>
+                    <Label text="📷" styleClass="avatar-placeholder" fx:id="avatarPlaceholder"/>
+                </StackPane>
+
+                <Button text="Choisir une photo" styleClass="secondary-button"
+                        onAction="#handleChooseImage" maxWidth="200" prefHeight="30"/>
+
+                <!-- Name Fields (Row) -->
+                <HBox spacing="15" maxWidth="360">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Prénom" styleClass="field-label"/>
+                        <TextField fx:id="firstNameField" promptText="Votre prénom"
+                                   styleClass="modern-input"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Nom" styleClass="field-label"/>
+                        <TextField fx:id="lastNameField" promptText="Votre nom"
+                                   styleClass="modern-input"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Email -->
+                <VBox spacing="5" maxWidth="360">
+                    <Label text="Adresse Email" styleClass="field-label"/>
+                    <TextField fx:id="emailField" promptText="votre@email.com"
+                               styleClass="modern-input"/>
+                </VBox>
+
+                <!-- Phone -->
+                <VBox spacing="5" maxWidth="360">
+                    <Label text="Téléphone" styleClass="field-label"/>
+                    <TextField fx:id="phoneField" promptText="+216XXXXXXXX"
+                               styleClass="modern-input"/>
+                </VBox>
+
+                <!-- Password -->
+                <VBox spacing="5" maxWidth="360">
+                    <Label text="Mot de passe" styleClass="field-label"/>
+                    <PasswordField fx:id="passwordField" promptText="Min 8 car., majuscule, minuscule, chiffre"
+                                   styleClass="modern-input"/>
+                </VBox>
+
+                <!-- Confirm Password -->
+                <VBox spacing="5" maxWidth="360">
+                    <Label text="Confirmer le mot de passe" styleClass="field-label"/>
+                    <PasswordField fx:id="confirmPasswordField" promptText="Retapez le mot de passe"
+                                   styleClass="modern-input"/>
+                </VBox>
+
+                <!-- Error label -->
+                <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"
+                       textAlignment="CENTER" maxWidth="360"/>
+
+                <!-- Register button -->
+                <Button fx:id="registerBtn" text="Créer mon compte" styleClass="primary-button"
+                        onAction="#handleRegister" maxWidth="360" prefHeight="42"/>
+
+                <!-- Link back to login -->
+                <HBox alignment="CENTER" spacing="5">
+                    <Label text="Déjà inscrit ?" styleClass="link-text"/>
+                    <Hyperlink fx:id="loginLink" text="Se connecter"
+                               styleClass="accent-link" onAction="#goToLogin"/>
+                </HBox>
+
+                <Region prefHeight="10"/>
+            </VBox>
+        </ScrollPane>
+    </HBox>
+</AnchorPane>

@@ -1,0 +1,157 @@
+/* ═══════════════════════════════════════════════════════════
+   CHEQUE MODULE STYLES (Tabs, Pills, Actions)
+   ═══════════════════════════════════════════════════════════ */
+
+/* TAB TOGGLE */
+.tab-toggle-bar {
+    -fx-background-color: #EDF2F7;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
+}
+
+.tab-toggle-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #718096;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 8 20;
+    -fx-pref-width: 180;
+}
+
+.tab-toggle-active {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #3182CE;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 4, 0, 0, 1);
+}
+
+.tab-toggle-btn:hover {
+    -fx-text-fill: #2D3748;
+}
+
+/* ACTION ICON BUTTONS */
+.action-icon-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #718096;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8;
+}
+
+.action-icon-btn:hover {
+    -fx-background-color: #F7FAFC;
+    -fx-text-fill: #4A5568;
+    -fx-border-color: #CBD5E0;
+}
+
+.action-icon-danger {
+    -fx-text-fill: #E53E3E;
+    -fx-border-color: #FED7D7;
+}
+
+.action-icon-danger:hover {
+    -fx-background-color: #FFF5F5;
+    -fx-text-fill: #C53030;
+    -fx-border-color: #FEB2B2;
+}
+
+.action-icon-success {
+    -fx-text-fill: #38A169;
+    -fx-border-color: #C6F6D5;
+}
+
+.action-icon-success:hover {
+    -fx-background-color: #F0FFF4;
+    -fx-text-fill: #2F855A;
+    -fx-border-color: #9AE6B4;
+}
+
+/* STATUS PILLS */
+.status-pill-pending {
+    -fx-background-color: #FEFCBF;
+    -fx-text-fill: #B7791F;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.status-pill-validated {
+    -fx-background-color: #C6F6D5;
+    -fx-text-fill: #276749;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.status-pill-rejected {
+    -fx-background-color: #FED7D7;
+    -fx-text-fill: #C53030;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.status-pill-cancelled {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #718096;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.status-pill-expired {
+    -fx-background-color: #EDF2F7;
+    -fx-text-fill: #A0AEC0;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+/* CLEARING PILLS */
+.clearing-pill-internal {
+    -fx-background-color: #EBF8FF;
+    -fx-text-fill: #3182CE;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.clearing-pill-pending_clearing {
+    -fx-background-color: #FFFAF0;
+    -fx-text-fill: #DD6B20;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-border-color: #FEEBC8;
+    -fx-border-width: 1;
+}
+
+.clearing-pill-cleared {
+    -fx-background-color: #F0FFF4;
+    -fx-text-fill: #38A169;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.clearing-pill-failed {
+    -fx-background-color: #FFF5F5;
+    -fx-text-fill: #E53E3E;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}

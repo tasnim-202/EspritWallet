@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<!--
+    ProfileSettings.fxml – User profile settings page.
+    Change name, email, password, phone, image, toggle 2FA.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.espritwallet.controller.ProfileSettingsController"
+            prefWidth="1050" prefHeight="700"
+            styleClass="root-pane">
+
+    <!-- ═══════════ LEFT SIDEBAR ═══════════ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240" spacing="15">
+            <padding><Insets top="25" right="18" bottom="25" left="18"/></padding>
+
+            <Label text="💳 ESPRIT WALLET" styleClass="sidebar-title"/>
+            <Separator styleClass="sidebar-sep"/>
+
+            <!-- User info -->
+            <VBox alignment="CENTER" spacing="8" styleClass="user-card">
+                <padding><Insets top="12" right="10" bottom="12" left="10"/></padding>
+                <StackPane alignment="CENTER">
+                    <Circle radius="32" styleClass="avatar-circle-small"/>
+                    <ImageView fx:id="sidebarProfileImage" fitWidth="64" fitHeight="64"
+                               preserveRatio="true"/>
+                </StackPane>
+                <Label fx:id="sidebarNameLabel" text="Utilisateur" styleClass="user-name"/>
+                <Label fx:id="sidebarEmailLabel" text="email" styleClass="user-email"/>
+            </VBox>
+
+            <Button text="📊  Tableau de Bord" styleClass="sidebar-nav-btn"
+                    onAction="#goToDashboard" maxWidth="200" prefHeight="36"/>
+            <Button text="⚙️  Paramètres" styleClass="sidebar-nav-btn active"
+                    maxWidth="200" prefHeight="36"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="🚪  Déconnexion" styleClass="logout-button"
+                    onAction="#handleLogout" maxWidth="200" prefHeight="36"/>
+        </VBox>
+    </left>
+
+    <!-- ═══════════ CENTER CONTENT ═══════════ -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-area">
+            <VBox spacing="20">
+                <padding><Insets top="25" right="40" bottom="25" left="40"/></padding>
+
+                <Label text="Paramètres du Profil" styleClass="page-title"/>
+
+                <!-- ═══ Profile Image Section ═══ -->
+                <VBox styleClass="settings-card" spacing="12" alignment="CENTER">
+                    <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+                    <Label text="Photo de Profil" styleClass="section-title"/>
+                    <StackPane alignment="CENTER">
+                        <Circle radius="50" styleClass="avatar-circle"/>
+                        <ImageView fx:id="profilePreview" fitWidth="100" fitHeight="100"
+                                   preserveRatio="true"/>
+                    </StackPane>
+                    <Button text="Changer la photo" styleClass="secondary-button"
+                            onAction="#handleChangeImage" prefHeight="32"/>
+                </VBox>
+
+                <!-- ═══ Personal Info Section ═══ -->
+                <VBox styleClass="settings-card" spacing="12">
+                    <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+                    <Label text="Informations Personnelles" styleClass="section-title"/>
+
+                    <HBox spacing="15">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Prénom" styleClass="field-label"/>
+                            <TextField fx:id="firstNameField" styleClass="modern-input"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Nom" styleClass="field-label"/>
+                            <TextField fx:id="lastNameField" styleClass="modern-input"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Téléphone" styleClass="field-label"/>
+                            <TextField fx:id="phoneField" styleClass="modern-input"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="5">
+                        <Label text="Adresse Email" styleClass="field-label"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="emailField" styleClass="modern-input" HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="verifyEmailBtn" text="Vérifier" styleClass="accent-button-small"
+                                    onAction="#handleVerifyEmail" managed="false" visible="false"/>
+                            <Label fx:id="verifiedBadge" text="✔ Vérifié" styleClass="badge-success"
+                                   managed="false" visible="false"/>
+                            <Label fx:id="unverifiedBadge" text="❌ Non Vérifié" styleClass="badge-error"
+                                   managed="false" visible="false"/>
+                        </HBox>
+                        <Label fx:id="emailWarning" text="⚠ Changer l'email nécessitera une re-vérification."
+                               styleClass="warning-text" visible="false" managed="false"/>
+                    </VBox>
+
+                    <Button text="Enregistrer les modifications" styleClass="primary-button"
+                            onAction="#handleSaveProfile" prefHeight="38" maxWidth="300"/>
+                    <Label fx:id="profileMessage" styleClass="success-label" wrapText="true"/>
+                </VBox>
+
+                <!-- ═══ Change Password Section ═══ -->
+                <VBox styleClass="settings-card" spacing="12">
+                    <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+                    <Label text="Changer le Mot de Passe" styleClass="section-title"/>
+
+                    <VBox spacing="5" maxWidth="400">
+                        <Label text="Mot de passe actuel" styleClass="field-label"/>
+                        <PasswordField fx:id="currentPasswordField" styleClass="modern-input"/>
+                    </VBox>
+                    <VBox spacing="5" maxWidth="400">
+                        <Label text="Nouveau mot de passe" styleClass="field-label"/>
+                        <PasswordField fx:id="newPasswordField" promptText="Min 8 car., majuscule, minuscule, chiffre"
+                                       styleClass="modern-input"/>
+                    </VBox>
+                    <VBox spacing="5" maxWidth="400">
+                        <Label text="Confirmer le nouveau mot de passe" styleClass="field-label"/>
+                        <PasswordField fx:id="confirmNewPasswordField" styleClass="modern-input"/>
+                    </VBox>
+
+                    <Button text="Changer le mot de passe" styleClass="accent-button"
+                            onAction="#handleChangePassword" prefHeight="38" maxWidth="300"/>
+                    <Label fx:id="passwordMessage" styleClass="success-label" wrapText="true"/>
+                </VBox>
+
+                <!-- ═══ Two-Factor Authentication ═══ -->
+                <VBox styleClass="settings-card" spacing="12">
+                    <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+                    <Label text="Authentification à Deux Facteurs (2FA)" styleClass="section-title"/>
+
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label fx:id="twoFaStatusLabel" text="Statut : Désactivé" styleClass="card-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="toggleTwoFaBtn" text="Activer 2FA" styleClass="primary-button"
+                                onAction="#handleToggleTwoFa" prefHeight="36"/>
+                    </HBox>
+                    <Label fx:id="twoFaMessage" styleClass="success-label" wrapText="true"/>
+                </VBox>
+
+                <Region prefHeight="20"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

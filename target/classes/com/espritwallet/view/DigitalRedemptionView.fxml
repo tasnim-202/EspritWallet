@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.DigitalRedemptionController"
+      spacing="30" styleClass="content-area" VBox.vgrow="ALWAYS"
+      style="-fx-background-color: #F8FAFC;">
+    <padding><Insets top="40" right="50" bottom="40" left="50"/></padding>
+
+    <!-- Header Section -->
+    <VBox spacing="8">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <StackPane style="-fx-background-color: #3B82F6; -fx-background-radius: 12; -fx-padding: 10;">
+                <Label text="💰" style="-fx-font-size: 24px;"/>
+            </StackPane>
+            <VBox spacing="2">
+                <Label text="Encaissement Digital" style="-fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: #1E293B;"/>
+                <Label text="Redonnez vie à vos chèques digitaux instantanément" style="-fx-text-fill: #64748B; -fx-font-size: 14px;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <HBox spacing="30" VBox.vgrow="ALWAYS">
+        <!-- Input Panel -->
+        <VBox spacing="25" HBox.hgrow="ALWAYS" maxWidth="500"
+              style="-fx-background-color: white; -fx-background-radius: 24; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 20, 0, 0, 10); -fx-padding: 35;">
+            
+            <VBox spacing="20">
+                <VBox spacing="8">
+                    <Label text="Numéro du Chèque" style="-fx-text-fill: #475569; -fx-font-weight: 700; -fx-font-size: 13px;"/>
+                    <TextField fx:id="chequeNumberField" promptText="Ex: DIG-A1B2C3D4"
+                               style="-fx-background-color: #F1F5F9; -fx-background-radius: 12; -fx-padding: 15; -fx-font-size: 14px; -fx-border-color: #E2E8F0; -fx-border-radius: 12;"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Code de Sécurité (Token)" style="-fx-text-fill: #475569; -fx-font-weight: 700; -fx-font-size: 13px;"/>
+                    <PasswordField fx:id="tokenField" promptText="Code à 10 caractères"
+                                   style="-fx-background-color: #F1F5F9; -fx-background-radius: 12; -fx-padding: 15; -fx-font-size: 14px; -fx-border-color: #E2E8F0; -fx-border-radius: 12;"/>
+                </VBox>
+
+                <Separator style="-fx-padding: 10 0;"/>
+
+                <VBox spacing="12">
+                    <Label text="Option d'encaissement" style="-fx-text-fill: #475569; -fx-font-weight: 700; -fx-font-size: 13px;"/>
+                    <RadioButton fx:id="walletRadio" text="Vers mon Esprit Wallet" selected="true" style="-fx-font-size: 14px; -fx-text-fill: #334155;">
+                        <toggleGroup><ToggleGroup fx:id="modeGroup"/></toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="bankRadio" text="Vers un compte externe (IBAN)" toggleGroup="$modeGroup" style="-fx-font-size: 14px; -fx-text-fill: #334155;"/>
+                </VBox>
+
+                <VBox fx:id="ibanContainer" spacing="8" visible="false" managed="false">
+                    <Label text="IBAN de destination" style="-fx-text-fill: #475569; -fx-font-weight: 700; -fx-font-size: 13px;"/>
+                    <TextField fx:id="targetIbanField" promptText="TN59 ..."
+                               style="-fx-background-color: #F1F5F9; -fx-background-radius: 12; -fx-padding: 15; -fx-font-size: 14px; -fx-border-color: #E2E8F0; -fx-border-radius: 12;"/>
+                </VBox>
+            </VBox>
+
+            <Button text="🚀 Encaisser le chèque" onAction="#handleRedemption" maxWidth="Infinity"
+                    style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: 800; -fx-padding: 15; -fx-background-radius: 12; -fx-cursor: hand;"/>
+            
+            <Label fx:id="statusMessage" wrapText="true" alignment="CENTER" maxWidth="Infinity"
+                   style="-fx-font-size: 13px; -fx-font-weight: 600;"/>
+        </VBox>
+
+        <!-- Guide Panel -->
+        <VBox spacing="20" HBox.hgrow="ALWAYS" style="-fx-padding: 0 0 0 20;">
+            <Label text="Comment ça marche ?" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1E293B;"/>
+            
+            <VBox spacing="15">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="1" style="-fx-background-color: #DBEAFE; -fx-text-fill: #1E40AF; -fx-padding: 5 12; -fx-background-radius: 50; -fx-font-weight: 800;"/>
+                    <Label text="Saisissez le numéro unique du chèque" style="-fx-text-fill: #475569; -fx-font-weight: 500;"/>
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="2" style="-fx-background-color: #DBEAFE; -fx-text-fill: #1E40AF; -fx-padding: 5 12; -fx-background-radius: 50; -fx-font-weight: 800;"/>
+                    <Label text="Entrez le code de sécurité reçu lors de l'émission" style="-fx-text-fill: #475569; -fx-font-weight: 500;"/>
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="3" style="-fx-background-color: #DBEAFE; -fx-text-fill: #1E40AF; -fx-padding: 5 12; -fx-background-radius: 50; -fx-font-weight: 800;"/>
+                    <Label text="L'argent est transféré instantanément sur votre wallet" style="-fx-text-fill: #475569; -fx-font-weight: 500;"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10" style="-fx-background-color: #FFFBEB; -fx-padding: 20; -fx-background-radius: 16; -fx-border-color: #FEF3C7; -fx-border-width: 1;">
+                <Label text="🔒 Sécurité" style="-fx-font-weight: 800; -fx-text-fill: #92400E;"/>
+                <Label text="Trois erreurs consécutives bloqueront définitivement le chèque pour votre sécurité."
+                       wrapText="true" style="-fx-text-fill: #B45309; -fx-font-size: 13px;"/>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

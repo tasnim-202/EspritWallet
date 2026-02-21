@@ -1,0 +1,87 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.espritwallet:EspritWallet >--------------------
+[INFO] Building EspritWallet 3.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ EspritWallet ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 17 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ EspritWallet ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 62 source files with javac [debug target 17 module-path] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/dao/CreditApplicationDAO.java:[116,35] cannot find symbol
+  symbol:   method calculerMensualite(double,double,int)
+  location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/model/User.java:[94,35] cannot find symbol
+  symbol:   method calculerMensualite(double,double,int)
+  location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/model/DossierClient.java:[46,40] cannot find symbol
+  symbol:   method getMontant()
+  location: variable credit of type com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/model/DossierClient.java:[46,61] cannot find symbol
+  symbol:   method getTauxInteret()
+  location: variable credit of type com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/model/DossierClient.java:[46,86] cannot find symbol
+  symbol:   method getDuree()
+  location: variable credit of type com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/controller/CreditRequestController.java:[84,39] cannot find symbol
+  symbol:   method calculerMensualite(double,double,int)
+  location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/controller/CreditRequestController.java:[109,39] cannot find symbol
+  symbol:   method calculerMensualite(double,double,int)
+  location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/dao/CreditDashboardDAO.java:[57,47] cannot find symbol
+  symbol:   method calculerMensualite(double,double,int)
+  location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/dao/CreditDashboardDAO.java:[109,47] cannot find symbol
+  symbol:   method calculerMensualite(double,double,int)
+  location: class com.espritwallet.model.Credit
+[INFO] 9 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.733 s
+[INFO] Finished at: 2026-02-15T19:57:21+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project EspritWallet: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/dao/CreditApplicationDAO.java:[116,35] cannot find symbol
+[ERROR]   symbol:   method calculerMensualite(double,double,int)
+[ERROR]   location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/model/User.java:[94,35] cannot find symbol
+[ERROR]   symbol:   method calculerMensualite(double,double,int)
+[ERROR]   location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/model/DossierClient.java:[46,40] cannot find symbol
+[ERROR]   symbol:   method getMontant()
+[ERROR]   location: variable credit of type com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/model/DossierClient.java:[46,61] cannot find symbol
+[ERROR]   symbol:   method getTauxInteret()
+[ERROR]   location: variable credit of type com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/model/DossierClient.java:[46,86] cannot find symbol
+[ERROR]   symbol:   method getDuree()
+[ERROR]   location: variable credit of type com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/controller/CreditRequestController.java:[84,39] cannot find symbol
+[ERROR]   symbol:   method calculerMensualite(double,double,int)
+[ERROR]   location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/controller/CreditRequestController.java:[109,39] cannot find symbol
+[ERROR]   symbol:   method calculerMensualite(double,double,int)
+[ERROR]   location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/dao/CreditDashboardDAO.java:[57,47] cannot find symbol
+[ERROR]   symbol:   method calculerMensualite(double,double,int)
+[ERROR]   location: class com.espritwallet.model.Credit
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/proj PI JavaFX/EspritWallet/src/main/java/com/espritwallet/dao/CreditDashboardDAO.java:[109,47] cannot find symbol
+[ERROR]   symbol:   method calculerMensualite(double,double,int)
+[ERROR]   location: class com.espritwallet.model.Credit
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

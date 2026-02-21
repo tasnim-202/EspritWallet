@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.ApplyCreditFormController"
+      spacing="15" styleClass="form-container" minWidth="450">
+    
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label text="🏦 Demande de Crédit" styleClass="form-title"/>
+        <Label text="Calculez et soumettez votre demande instantanément" styleClass="muted-label"/>
+    </VBox>
+
+    <Separator/>
+
+    <GridPane hgap="15" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Montant souhaité" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="amountField" promptText="Ex: 5000" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+        <Label text="Durée (mois)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="durationField" promptText="Ex: 24" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="modern-input"/>
+
+        <Label text="Taux d'intérêt" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="rateField" text="13.5" editable="false" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="modern-input" style="-fx-background-color: #f3f4f6;"/>
+
+        <Separator GridPane.rowIndex="3" GridPane.columnSpan="2"/>
+
+        <Label text="Mensualité estimée" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <Label fx:id="monthlyLabel" text="0.00 TND" GridPane.rowIndex="4" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+        <Label text="Total à rembourser" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <Label fx:id="totalLabel" text="0.00 TND" GridPane.rowIndex="5" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" visible="false"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" styleClass="secondary-button"/>
+        <Button text="Soumettre la demande" onAction="#handleSubmit" styleClass="primary-button"/>
+    </HBox>
+
+</VBox>

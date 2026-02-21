@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.ChequeFormController"
+      spacing="0" prefWidth="600" styleClass="glass-popup"
+      style="-fx-background-radius: 32; -fx-overflow: hidden;">
+
+    <!-- Header -->
+    <HBox styleClass="popup-header" alignment="CENTER_LEFT" spacing="20">
+        <padding><Insets top="35" right="40" bottom="25" left="40"/></padding>
+        <StackPane style="-fx-background-color: linear-gradient(to bottom right, #4A90E2, #63B3ED); -fx-background-radius: 18; -fx-padding: 12;">
+            <Label text="💎" style="-fx-font-size: 32px;"/>
+        </StackPane>
+        <VBox spacing="4">
+            <Label text="Nouveau Chèque" styleClass="popup-title"/>
+            <Label text="Le chèque sera soumis à validation administrateur avant traitement" styleClass="popup-subtitle"
+                   style="-fx-text-fill: #F59E0B; -fx-font-weight: 700;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Content Outer Wrapper -->
+    <VBox spacing="0" VBox.vgrow="ALWAYS">
+        <padding><Insets top="10" right="40" bottom="30" left="40"/></padding>
+
+        <!-- Form Section -->
+        <VBox style="-fx-background-color: rgba(255,255,255,0.4); -fx-background-radius: 24; -fx-border-color: rgba(255,255,255,0.6); -fx-border-radius: 24; -fx-border-width: 1;">
+            <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+            
+            <GridPane vgap="22" hgap="20">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="160" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <!-- Numéro -->
+                <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="🆔" style="-fx-font-size: 16px;"/>
+                    <Label text="N° CHÈQUE" styleClass="field-label-accent"/>
+                </HBox>
+                <TextField fx:id="numField" text="Auto-généré" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                           styleClass="modern-input-field" editable="false" disable="true" 
+                           style="-fx-opacity: 0.7; -fx-background-color: rgba(200,200,200,0.1);"/>
+
+                <!-- Montant -->
+                <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="💰" style="-fx-font-size: 16px;"/>
+                    <Label text="MONTANT (TND)" styleClass="field-label-accent"/>
+                </HBox>
+                <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <TextField fx:id="amountField" promptText="500.00" styleClass="modern-input-field"/>
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label fx:id="balanceLabel" text="Solde Total: 0.00 TND" styleClass="balance-badge"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="amountStatusLabel" text="" style="-fx-font-size: 12px; -fx-font-weight: 700;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Dates Row -->
+                <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <Label text="📅" style="-fx-font-size: 16px;"/>
+                    <Label text="ÉMISSION" styleClass="field-label-accent"/>
+                </HBox>
+                <DatePicker fx:id="dateEm" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity" styleClass="modern-datepicker"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                    <Label text="⌛" style="-fx-font-size: 16px;"/>
+                    <Label text="ÉCHÉANCE" styleClass="field-label-accent"/>
+                </HBox>
+                <DatePicker fx:id="dateEch" GridPane.columnIndex="1" GridPane.rowIndex="3" maxWidth="Infinity" styleClass="modern-datepicker"/>
+
+                <!-- Bénéficiaire -->
+                <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                    <Label text="👤" style="-fx-font-size: 16px;"/>
+                    <Label text="BÉNÉFICIAIRE" styleClass="field-label-accent"/>
+                </HBox>
+                <TextField fx:id="benField" promptText="Nom complet" GridPane.columnIndex="1" GridPane.rowIndex="4" styleClass="modern-input-field"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                    <Label text="🏦" style="-fx-font-size: 16px;"/>
+                    <Label text="IBAN TN" styleClass="field-label-accent"/>
+                </HBox>
+                <TextField fx:id="accField" promptText="TN59 ..." GridPane.columnIndex="1" GridPane.rowIndex="5" styleClass="modern-input-field"/>
+
+                <!-- Bank -->
+                <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="6">
+                    <Label text="🏛️" style="-fx-font-size: 16px;"/>
+                    <Label text="BANQUE" styleClass="field-label-accent"/>
+                </HBox>
+                <ComboBox fx:id="bankCombo" GridPane.columnIndex="1" GridPane.rowIndex="6" styleClass="modern-combo" maxWidth="Infinity" promptText="Sélectionner"/>
+
+                <!-- Description -->
+                <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="7">
+                    <Label text="📝" style="-fx-font-size: 16px;"/>
+                    <Label text="DESCRIPTION" styleClass="field-label-accent"/>
+                </HBox>
+                <TextField fx:id="descField" promptText="Motif du chèque" GridPane.columnIndex="1" GridPane.rowIndex="7" styleClass="modern-input-field"/>
+            </GridPane>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-message-box" wrapText="true" visible="false" managed="false"
+               style="-fx-background-color: rgba(229, 62, 62, 0.1); -fx-text-fill: #E53E3E; -fx-padding: 15; -fx-background-radius: 12; -fx-margin-top: 20;"/>
+        
+        <!-- Pending-First Info Notice -->
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #FFFBEB; -fx-background-radius: 10; -fx-padding: 12 16; -fx-border-color: #FCD34D; -fx-border-radius: 10; -fx-border-width: 1;">
+            <padding><Insets top="10"/></padding>
+            <Label text="⏳" style="-fx-font-size: 18px;"/>
+            <VBox spacing="2">
+                <Label text="Votre chèque passera en « PENDING »" style="-fx-font-weight: 800; -fx-font-size: 12px; -fx-text-fill: #92400E;"/>
+                <Label text="Votre solde ne sera PAS débité avant la validation par un administrateur."
+                       style="-fx-font-size: 11px; -fx-text-fill: #78350F;" wrapText="true"/>
+            </VBox>
+        </HBox>
+
+        <!-- Footer Actions -->
+        <HBox spacing="20" alignment="CENTER_RIGHT">
+            <padding><Insets top="20"/></padding>
+            <Button text="Annuler" onAction="#handleCancel" styleClass="secondary-button" prefWidth="120" style="-fx-font-size: 14px;"/>
+            <Button text="⏳  Soumettre à Validation" onAction="#handleSave" styleClass="accent-button" prefWidth="240" style="-fx-font-size: 14px;"/>
+        </HBox>
+    </VBox>
+</VBox>

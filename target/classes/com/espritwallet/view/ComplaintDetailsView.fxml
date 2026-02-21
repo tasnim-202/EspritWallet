@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.espritwallet.controller.ComplaintDetailsController"
+            prefWidth="600" prefHeight="500" styleClass="dialog-pane">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #F7FAFC; -fx-padding: 15;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="subjectLabel" text="Sujet de la réclamation" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                <Label fx:id="statusLabel" text="IN_REVIEW" styleClass="badge-info"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="dateLabel" text="12/12/2026" style="-fx-text-fill: #718096;"/>
+            </HBox>
+            <HBox spacing="15">
+                <Label fx:id="categoryLabel" text="Catégorie: Cheque"/>
+                <Label fx:id="priorityLabel" text="Priorité: HIGH"/>
+            </HBox>
+            <Separator/>
+            <Label fx:id="descLabel" text="Description détaillée..." wrapText="true"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: white;">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <VBox fx:id="chatBox" spacing="10"/>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <VBox>
+            <HBox spacing="10" style="-fx-padding: 10;">
+                <TextArea fx:id="replyField" promptText="Écrire une réponse..." prefRowCount="2" 
+                          wrapText="true" HBox.hgrow="ALWAYS"/>
+                <Button text="Envoyer" onAction="#handleSend" styleClass="primary-button" prefHeight="50"/>
+            </HBox>
+            <HBox fx:id="adminControls" spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 10; -fx-background-color: #EDF2F7;" visible="false" managed="false">
+                 <Button text="Marquer Résolu" styleClass="success-button" onAction="#handleResolve"/>
+                 <Button text="Rejecter" styleClass="danger-button" onAction="#handleReject"/>
+                 <Button text="En cours" styleClass="primary-button" onAction="#handleInReview"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

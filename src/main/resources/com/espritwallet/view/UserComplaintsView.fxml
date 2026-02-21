@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.espritwallet.controller.UserComplaintController"
+      spacing="16" styleClass="content-area">
+
+    <padding><Insets top="22" right="28" bottom="22" left="28"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="Mes Réclamations" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="＋ Nouvelle Réclamation" styleClass="accent-button"
+                onAction="#handleNewComplaint" prefHeight="36"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="complaintsTable" styleClass="modern-table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60">
+                <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colSubject" text="Sujet" prefWidth="250">
+                <cellValueFactory><PropertyValueFactory property="title"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colCategory" text="Catégorie" prefWidth="120">
+                <cellValueFactory><PropertyValueFactory property="category"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colPriority" text="Priorité" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="priority"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colStatus" text="Statut" prefWidth="120">
+                <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colDate" text="Date de Création" prefWidth="150">
+                <cellValueFactory><PropertyValueFactory property="createdAt"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+        <placeholder>
+            <Label text="Aucune réclamation trouvée." styleClass="table-placeholder"/>
+        </placeholder>
+    </TableView>
+
+    <!-- Actions -->
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="👁 Voir Détails / Répondre" styleClass="secondary-button"
+                onAction="#handleViewDetails" prefHeight="34"/>
+        <Button text="❌ Annuler" styleClass="danger-button"
+                onAction="#handleDelete" prefHeight="34"/>
+    </HBox>
+
+</VBox>
