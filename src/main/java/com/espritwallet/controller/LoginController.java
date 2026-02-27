@@ -93,9 +93,15 @@ public class LoginController implements Initializable {
             return;
         }
 
-        // Check 2FA
+        // Check 2FA (OTP)
         if (user.isTwoFactorEnabled()) {
             sendOtpAndRedirect(user, "LOGIN_2FA");
+            return;
+        }
+
+        // Check Facial Recognition 2FA (Requirement)
+        if (user.getFaceModelPath() != null && !user.getFaceModelPath().trim().isEmpty()) {
+            redirectToFaceVerification(user);
             return;
         }
 
@@ -103,6 +109,22 @@ public class LoginController implements Initializable {
         LoginAttemptTracker.resetAttempts(email);
         SessionManager.setCurrentUser(user);
         navigateByRole(user);
+    }
+
+    private void redirectToFaceVerification(User user) {
+        Stage stage = (Stage) loginBtn.getScene().getWindow();
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/com/espritwallet/view/FaceVerificationView.fxml"));
+            javafx.scene.Parent root = loader.load();
+            
+            FaceVerificationController controller = loader.getController();
+            controller.initData(user);
+            
+            stage.setScene(new javafx.scene.Scene(root));
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+            showError("Erreur lors du chargement de la vérification faciale.");
+        }
     }
 
     // ── Send OTP and redirect to OTP screen ─────────────────

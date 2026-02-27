@@ -9,6 +9,7 @@ import com.espritwallet.service.ChequeService;
 import com.espritwallet.service.ChequeService.RedemptionResult;
 import com.espritwallet.utils.SessionManager;
 
+import javafx.scene.control.ButtonBar;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -48,6 +49,8 @@ public class ChequeController {
     @FXML private TableColumn<Cheque, String> colStatut;
     @FXML private TableColumn<Cheque, String> colClearing;
     @FXML private TableColumn<Cheque, String> colValidation;
+    @FXML private TableColumn<Cheque, String> colSecureCode;
+    @FXML private TableColumn<Cheque, String> colAttempts;
     @FXML private TableColumn<Cheque, Void>   colActions;
     @FXML private Label statusLabel;
     @FXML private Label totalSentLabel;
@@ -56,6 +59,7 @@ public class ChequeController {
     @FXML private Label interbankChequesLabel;
     @FXML private Button sentTab;
     @FXML private Button receivedTab;
+    @FXML private Button globalRedeemBtn;
 
     private final ChequeDAO    chequeDAO    = new ChequeDAO();
     private final ChequeService chequeService = new ChequeService();
@@ -103,6 +107,17 @@ public class ChequeController {
                         ? new SimpleStringProperty(cd.getValue().getValidationDate().format(DT_FMT))
                         : new SimpleStringProperty("-"));
 
+        colSecureCode.setCellValueFactory(cd -> {
+            String token = cd.getValue().getSecureToken();
+            if (token == null || token.isEmpty()) return new SimpleStringProperty("-");
+            // Mask the code in the table for privacy
+            return new SimpleStringProperty("●●●●●●●●");
+        });
+
+        colAttempts.setCellValueFactory(cd ->
+                new SimpleStringProperty(String.valueOf(cd.getValue().getFailedAttempts()) + "/3"));
+
+
         // Amount cell
         colMontant.setCellFactory(col -> new TableCell<>() {
             @Override protected void updateItem(String item, boolean empty) {
@@ -136,6 +151,19 @@ public class ChequeController {
             }
         });
 
+        // Attempts cell styling
+        colAttempts.setCellFactory(col -> new TableCell<>() {
+            @Override protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) { setText(null); setGraphic(null); return; }
+                Label l = new Label(item);
+                if (item.startsWith("1/3")) l.setStyle("-fx-text-fill: #F59E0B; -fx-font-weight: 700;");
+                else if (item.startsWith("2/3")) l.setStyle("-fx-text-fill: #EF4444; -fx-font-weight: 700;");
+                else if (item.startsWith("3/3")) l.setStyle("-fx-text-fill: #991B1B; -fx-font-weight: 900;");
+                setGraphic(l); setText(null);
+            }
+        });
+
         // ── ACTIONS COLUMN (user-specific logic) ──────────────────────────────────
         colActions.setCellFactory(col -> new TableCell<>() {
             @Override protected void updateItem(Void item, boolean empty) {
@@ -163,18 +191,8 @@ public class ChequeController {
                     }
                     // Non-PENDING: status badge only (no edit/delete)
                 } else {
-                    // ── RECEIVED tab: only VALIDATED cheques can be redeemed ──
-                    if (c.getStatus() == Status.VALIDATED) {
-                        Button redeemBtn = new Button("💰 Encaisser");
-                        redeemBtn.setStyle(
-                            "-fx-background-color: #10B981; -fx-text-fill: white; " +
-                            "-fx-font-weight: 700; -fx-font-size: 11px; " +
-                            "-fx-background-radius: 8; -fx-padding: 4 12; -fx-cursor: hand;");
-                        redeemBtn.setTooltip(new Tooltip("Encaisser ce chèque numérique"));
-                        redeemBtn.setOnAction(e -> handleRedeem(c));
-                        box.getChildren().add(redeemBtn);
-                    }
-                    // REDEEMED: show a "Déjà encaissé" indicator
+                    // ── RECEIVED tab ──
+                    // Row buttons are now view-only details. Redemption is global.
                     if (c.getStatus() == Status.REDEEMED) {
                         Label done = new Label("✅ Encaissé");
                         done.setStyle("-fx-text-fill: #10B981; -fx-font-weight: 700; -fx-font-size: 11px;");
@@ -289,6 +307,14 @@ public class ChequeController {
         sentTab.getStyleClass().removeAll("tab-toggle-active");
         receivedTab.getStyleClass().removeAll("tab-toggle-active");
         (showSent ? sentTab : receivedTab).getStyleClass().add("tab-toggle-active");
+        
+        // Toggle global button and security columns based on tab context
+        if (globalRedeemBtn != null) {
+            globalRedeemBtn.setVisible(!showSent);
+            globalRedeemBtn.setManaged(!showSent);
+        }
+        if (colSecureCode != null) colSecureCode.setVisible(!showSent);
+        if (colAttempts != null)   colAttempts.setVisible(!showSent);
     }
 
     // ══════════════════════════════════ ACTIONS ══════════════════════════════════
@@ -380,26 +406,84 @@ public class ChequeController {
     }
 
     /**
-     * REDEEM (Encaisser) — executes the digital cheque redemption algorithm.
-     * Only available for received cheques in VALIDATED status.
+     * GLOBAL REDEEM — triggers the manual entry form for any received cheque.
+     * User must enter both the Cheque Number and the Security Code.
      */
-    private void handleRedeem(Cheque c) {
-        if (!confirm("Encaisser le Chèque",
-                "Voulez-vous encaisser le chèque " + c.getChequeNumber()
-                + " d'un montant de " + String.format("%.2f TND", c.getAmount())
-                + " ?\nCette action est définitive.")) return;
+    @FXML
+    private void handleGlobalRedeem() {
+        Dialog<String[]> dialog = new Dialog<>();
+        dialog.setTitle("💰 Encaisser un Chèque Numérique");
+        dialog.setHeaderText(null);
 
-        User user = SessionManager.getCurrentUser();
-        RedemptionResult result = chequeService.redeemCheque(c.getChequeNumber(), user.getId());
+        VBox content = new VBox(16);
+        content.setPadding(new Insets(24));
+        content.setStyle("-fx-background-color: #FFFFFF;");
+        content.setMinWidth(420);
 
-        Alert alert = new Alert(result == RedemptionResult.SUCCESS
-                ? Alert.AlertType.INFORMATION : Alert.AlertType.ERROR);
-        alert.setTitle(result == RedemptionResult.SUCCESS ? "Encaissement Réussi" : "Échec de l'Encaissement");
-        alert.setHeaderText(null);
-        alert.setContentText(result.toMessage());
-        alert.showAndWait();
+        Label title = new Label("💰  Encaissement Manuel");
+        title.setStyle("-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: #1A202C;");
 
-        loadData();  // Always refresh (to show REDEEMED status etc.)
+        Label subtitle = new Label("Saisissez les informations du chèque pour l'encaisser instantanément.");
+        subtitle.setStyle("-fx-text-fill: #718096; -fx-font-size: 13px; -fx-wrap-text: true;");
+
+        // Cheque number field (Manual Input)
+        Label numLabel = new Label("N° Chèque (ex: CHQ-XXXX)");
+        numLabel.setStyle("-fx-font-weight: 700; -fx-text-fill: #4A5568; -fx-font-size: 12px;");
+        TextField numField = new TextField();
+        numField.setPromptText("CHQ-XXXXXXXX");
+        numField.setStyle("-fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10; -fx-font-size: 14px; -fx-font-weight: 700;");
+
+        // Secure code field
+        Label codeLabel = new Label("🔒 Code de Sécurité");
+        codeLabel.setStyle("-fx-font-weight: 700; -fx-text-fill: #4A5568; -fx-font-size: 12px;");
+        TextField codeField = new TextField();
+        codeField.setPromptText("Saisissez le code à 10 caractères");
+        codeField.setStyle("-fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10; -fx-font-size: 14px; -fx-font-weight: 600;");
+
+        // Warning
+        Label attemptsLabel = new Label("⚠️ Sécurité: 3 tentatives maximum par chèque.");
+        attemptsLabel.setStyle("-fx-text-fill: #F59E0B; -fx-font-size: 11px; -fx-font-weight: 600;");
+
+        content.getChildren().addAll(title, subtitle, new Separator(),
+                numLabel, numField, codeLabel, codeField, attemptsLabel);
+
+        dialog.getDialogPane().setContent(content);
+        ButtonType redeemBtnType = new ButtonType("💰 Valider l'Encaissement", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(redeemBtnType, ButtonType.CANCEL);
+
+        // Style the Encaisser button
+        dialog.getDialogPane().lookupButton(redeemBtnType).setStyle(
+            "-fx-background-color: #0A84FF; -fx-text-fill: white; -fx-font-weight: 700; " +
+            "-fx-background-radius: 10; -fx-padding: 10 24; -fx-cursor: hand;");
+
+        dialog.setResultConverter(btn -> {
+            if (btn == redeemBtnType) {
+                return new String[]{numField.getText().trim(), codeField.getText().trim()};
+            }
+            return null;
+        });
+
+        dialog.showAndWait().ifPresent(result -> {
+            String chequeNum = result[0];
+            String secureCode = result[1];
+
+            if (chequeNum.isEmpty() || secureCode.isEmpty()) {
+                error("Veuillez remplir tous les champs.");
+                return;
+            }
+
+            User user = SessionManager.getCurrentUser();
+            RedemptionResult redemptionResult = chequeService.redeemCheque(chequeNum, secureCode, user.getId());
+
+            Alert alert = new Alert(redemptionResult == RedemptionResult.SUCCESS
+                    ? Alert.AlertType.INFORMATION : Alert.AlertType.ERROR);
+            alert.setTitle(redemptionResult == RedemptionResult.SUCCESS ? "Succès" : "Erreur");
+            alert.setHeaderText(null);
+            alert.setContentText(redemptionResult.toMessage());
+            alert.showAndWait();
+
+            loadData();
+        });
     }
 
     /** View-only detail dialog — available for all statuses */
@@ -425,6 +509,12 @@ public class ChequeController {
                 detailRow("Statut",            c.getStatus()        != null ? c.getStatus().name()        : "-"),
                 detailRow("Clearing",          c.getClearingStatus() != null ? c.getClearingStatus().name() : "-")
         );
+        // Show secure token ONLY for sent cheques (so sender can share it)
+        if (showSent && c.getSecureToken() != null && !c.getSecureToken().isEmpty()) {
+            HBox tokenRow = detailRow("🔐 Code Sécurité", c.getSecureToken());
+            tokenRow.setStyle("-fx-background-color: #FEF3C7; -fx-background-radius: 8; -fx-padding: 8 12;");
+            content.getChildren().add(tokenRow);
+        }
         if (c.getValidationDate() != null)
             content.getChildren().add(detailRow("Traitement", c.getValidationDate().format(DT_FMT)));
         if (c.getDescription() != null && !c.getDescription().isEmpty())

@@ -26,6 +26,8 @@ public class Cheque {
     private Integer adminId; // Nullable
     private String clearingReference;
     private String description;
+    private String secureToken;
+    private int failedAttempts;
     private LocalDateTime createdAt;
 
     public Cheque() {}
@@ -84,6 +86,12 @@ public class Cheque {
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
+
+    public String getSecureToken() { return secureToken; }
+    public void setSecureToken(String secureToken) { this.secureToken = secureToken; }
+
+    public int getFailedAttempts() { return failedAttempts; }
+    public void setFailedAttempts(int failedAttempts) { this.failedAttempts = failedAttempts; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

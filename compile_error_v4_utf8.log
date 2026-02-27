@@ -1,0 +1,56 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.espritwallet:EspritWallet >--------------------
+[INFO] Building EspritWallet 3.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ EspritWallet ---
+[INFO] Deleting C:\Users\sahli\OneDrive\Desktop\EspritWallet\target
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ EspritWallet ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 28 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ EspritWallet ---
+[WARNING] ***********************************************************************************************************************************************************
+[WARNING] * Required filename-based automodules detected: [opencv-4.7.0-0.jar, jbcrypt-0.4.jar]. Please don't publish this project to a public artifact repository! *
+[WARNING] ***********************************************************************************************************************************************************
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 95 source files with javac [debug target 17 module-path] to target\classes
+[INFO] Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[4,23] package org.opencv.face does not exist
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[16,13] cannot find symbol
+  symbol:   class LBPHFaceRecognizer
+  location: class com.espritwallet.services.FaceService
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/dao/UserDAO.java:[244,39] incompatible types: java.lang.String cannot be converted to java.lang.Integer
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[32,27] cannot find symbol
+  symbol:   variable LBPHFaceRecognizer
+  location: class com.espritwallet.services.FaceService
+[INFO] 4 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.456 s
+[INFO] Finished at: 2026-02-22T01:16:31+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project EspritWallet: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[4,23] package org.opencv.face does not exist
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[16,13] cannot find symbol
+[ERROR]   symbol:   class LBPHFaceRecognizer
+[ERROR]   location: class com.espritwallet.services.FaceService
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/dao/UserDAO.java:[244,39] incompatible types: java.lang.String cannot be converted to java.lang.Integer
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[32,27] cannot find symbol
+[ERROR]   symbol:   variable LBPHFaceRecognizer
+[ERROR]   location: class com.espritwallet.services.FaceService
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

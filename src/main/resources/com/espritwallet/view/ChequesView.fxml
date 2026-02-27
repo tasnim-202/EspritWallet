@@ -20,6 +20,7 @@
             <Button fx:id="sentTab" text="Émis" onAction="#handleSentTab" styleClass="tab-toggle-btn" prefWidth="100"/>
             <Button fx:id="receivedTab" text="Reçus" onAction="#handleReceivedTab" styleClass="tab-toggle-btn" prefWidth="100"/>
         </HBox>
+        <Button fx:id="globalRedeemBtn" text="💰 Encaisser un Chèque" styleClass="primary-button" onAction="#handleGlobalRedeem" prefHeight="40" visible="false" managed="false"/>
         <Button text="＋ Nouveau Chèque" styleClass="accent-button" onAction="#handleNewCheque" prefHeight="40"/>
     </HBox>
 
@@ -64,15 +65,17 @@
     <!-- Table Section -->
     <TableView fx:id="chequeTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
         <columns>
-            <TableColumn fx:id="colNumero" text="N° Chèque" prefWidth="140"/>
-            <TableColumn fx:id="colBeneficiaire" text="Bénéficiaire (IBAN)" prefWidth="180"/>
-            <TableColumn fx:id="colMontant" text="Montant (TND)" prefWidth="120"/>
-            <TableColumn fx:id="colDate" text="Émission" prefWidth="110"/>
-            <TableColumn fx:id="colDateEcheance" text="Échéance" prefWidth="110"/>
-            <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
-            <TableColumn fx:id="colClearing" text="Clearing" prefWidth="130"/>
-            <TableColumn fx:id="colValidation" text="Traitement" prefWidth="140"/>
-            <TableColumn fx:id="colActions" text="Actions" prefWidth="160" style="-fx-alignment: CENTER;"/>
+            <TableColumn fx:id="colNumero" text="N°" prefWidth="120"/>
+            <TableColumn fx:id="colBeneficiaire" text="Bénéficiaire" prefWidth="160"/>
+            <TableColumn fx:id="colMontant" text="Montant" prefWidth="110"/>
+            <TableColumn fx:id="colDate" text="Émission" prefWidth="100"/>
+            <TableColumn fx:id="colDateEcheance" text="Échéance" prefWidth="100"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="105"/>
+            <TableColumn fx:id="colClearing" text="Clearing" prefWidth="110"/>
+            <TableColumn fx:id="colValidation" text="Validation" prefWidth="125"/>
+            <TableColumn fx:id="colSecureCode" text="Code Sec" prefWidth="100"/>
+            <TableColumn fx:id="colAttempts" text="Tent." prefWidth="70"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="140" style="-fx-alignment: CENTER;"/>
         </columns>
         <placeholder>
             <VBox alignment="CENTER" spacing="10">

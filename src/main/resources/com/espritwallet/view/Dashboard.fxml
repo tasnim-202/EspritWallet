@@ -48,8 +48,6 @@
                     onAction="#handleCheques" maxWidth="200" prefHeight="36"/>
             <Button text="💰  Crédits" styleClass="sidebar-nav-btn"
                     onAction="#handleCredits" maxWidth="200" prefHeight="36"/>
-            <Button text="🚀  Encaisser Digital" styleClass="sidebar-nav-btn"
-                    onAction="#handleDigitalRedemption" maxWidth="200" prefHeight="36"/>
             <Button text="📢  Réclamations" styleClass="sidebar-nav-btn"
                     onAction="#handleComplaints" maxWidth="200" prefHeight="36"/>
             <Button text="⚙️  Paramètres" styleClass="sidebar-nav-btn"

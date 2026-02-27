@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.espritwallet.controller.FaceRegistrationController"
+            prefWidth="600" prefHeight="550"
+            styleClass="root-pane">
+
+    <VBox alignment="CENTER" spacing="15" AnchorPane.topAnchor="20" AnchorPane.bottomAnchor="20"
+          AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+        
+        <Label text="Enregistrement Facial" styleClass="form-title" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <Label text="Capturez 20 images de votre visage pour configurer la 2FA." styleClass="form-desc" textAlignment="CENTER" wrapText="true"/>
+
+        <ImageView fx:id="cameraFeed" fitWidth="400" fitHeight="300" preserveRatio="true" style="-fx-border-color: #ddd; -fx-border-width: 2;"/>
+
+        <Label fx:id="statusLabel" text="Appuyez sur 'Capture' pour commencer" styleClass="field-label"/>
+        
+        <ProgressBar fx:id="captureProgress" progress="0.0" prefWidth="400"/>
+
+        <HBox spacing="20" alignment="CENTER">
+            <Button fx:id="captureBtn" text="Capturer" onAction="#handleCapture" styleClass="primary-button" prefWidth="120"/>
+            <Button fx:id="finishBtn" text="Terminer" onAction="#handleFinish" styleClass="secondary-button" prefWidth="120" disable="true"/>
+        </HBox>
+    </VBox>
+</AnchorPane>

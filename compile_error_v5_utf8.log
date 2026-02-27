@@ -1,0 +1,99 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.espritwallet:EspritWallet >--------------------
+[INFO] Building EspritWallet 3.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ EspritWallet ---
+[INFO] Deleting C:\Users\sahli\OneDrive\Desktop\EspritWallet\target
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ EspritWallet ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 28 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ EspritWallet ---
+[WARNING] ***********************************************************************************************************************************************************
+[WARNING] * Required filename-based automodules detected: [opencv-4.7.0-0.jar, jbcrypt-0.4.jar]. Please don't publish this project to a public artifact repository! *
+[WARNING] ***********************************************************************************************************************************************************
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 95 source files with javac [debug target 17 module-path] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[40,1] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[62,30] illegal start of expression
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[63,26] illegal start of expression
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[64,22] illegal start of type
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[65,19] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[68,25] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[69,21] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[73,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[76,13] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[79,13] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[80,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[86,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[89,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[94,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[95,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[96,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[97,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[99,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[100,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[101,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[101,25] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[101,37] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[102,29] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[102,40] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[104,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[105,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[106,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[107,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[108,13] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[111,5] class, interface, enum, or record expected
+[INFO] 30 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.081 s
+[INFO] Finished at: 2026-02-22T01:22:52+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project EspritWallet: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[40,1] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[62,30] illegal start of expression
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[63,26] illegal start of expression
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[64,22] illegal start of type
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[65,19] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[68,25] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[69,21] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[73,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[76,13] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[79,13] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[80,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[86,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[89,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[94,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[95,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[96,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[97,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[99,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[100,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[101,9] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[101,25] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[101,37] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[102,29] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[102,40] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[104,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[105,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[106,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[107,17] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[108,13] class, interface, enum, or record expected
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[111,5] class, interface, enum, or record expected
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

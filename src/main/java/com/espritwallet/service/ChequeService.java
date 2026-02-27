@@ -82,14 +82,18 @@ public class ChequeService {
                 cheque.setClearingStatus(Cheque.ClearingStatus.PENDING_CLEARING);
             }
 
-            // ── 4.  Force status to PENDING regardless of what the caller set ─────
+            // ── 4.  Generate secure token for redemption ──────────────────────
+            String token = UUID.randomUUID().toString().replace("-", "").substring(0, 10).toUpperCase();
+            cheque.setSecureToken(token);
+
+            // ── 5.  Force status to PENDING regardless of what the caller set ─────
             cheque.setStatus(Cheque.Status.PENDING);
 
-            // ── 5.  Persist — NO money movement ───────────────────────────────────
+            // ── 6.  Persist — NO money movement ───────────────────────────────────
             boolean created = chequeDAO.create(cheque);
             if (created) {
                 System.out.println("[ChequeService] Cheque created (PENDING, awaiting admin validation): "
-                        + cheque.getChequeNumber());
+                        + cheque.getChequeNumber() + " | Token: " + token);
             }
             return created;
 
@@ -308,7 +312,7 @@ public class ChequeService {
      *  NOTE: In the pending-first model, sender's balance was already deducted
      *  at validation time, so redemption only credits the receiver.
      */
-    public RedemptionResult redeemCheque(String chequeNumber, int receiverUserId) {
+    public RedemptionResult redeemCheque(String chequeNumber, String secureToken, int receiverUserId) {
         try {
             Cheque cheque = chequeDAO.findAll().stream()
                     .filter(c -> chequeNumber.equalsIgnoreCase(c.getChequeNumber()))
@@ -316,6 +320,8 @@ public class ChequeService {
                     .orElse(null);
 
             if (cheque == null) return RedemptionResult.NOT_FOUND;
+            if (cheque.getStatus() == Cheque.Status.CANCELLED) return RedemptionResult.BLOCKED;
+            if (cheque.getStatus() == Cheque.Status.REDEEMED) return RedemptionResult.ALREADY_REDEEMED;
             if (cheque.getStatus() != Cheque.Status.VALIDATED) return RedemptionResult.INVALID_STATUS;
 
             if (cheque.getExpiryDate() != null && LocalDate.now().isAfter(cheque.getExpiryDate())) {
@@ -324,6 +330,23 @@ public class ChequeService {
                 return RedemptionResult.EXPIRED;
             }
 
+            // ── Secure Token Validation ──────────────────────────────────────
+            if (cheque.getSecureToken() != null && !cheque.getSecureToken().isEmpty()) {
+                if (secureToken == null || !cheque.getSecureToken().equalsIgnoreCase(secureToken)) {
+                    chequeDAO.incrementFailedAttempts(cheque.getId());
+                    int attempts = cheque.getFailedAttempts() + 1;
+                    System.out.println("[Redemption] Wrong token for " + chequeNumber
+                            + " — attempt " + attempts + "/3");
+                    if (attempts >= 3) {
+                        chequeDAO.blockCheque(cheque.getId());
+                        System.out.println("[Redemption] BLOCKED — " + chequeNumber + " after 3 failed attempts.");
+                        return RedemptionResult.BLOCKED;
+                    }
+                    return RedemptionResult.WRONG_TOKEN;
+                }
+            }
+
+            // ── Ownership check ──────────────────────────────────────────────
             User receiver = userDAO.findById(receiverUserId);
             if (receiver == null) return RedemptionResult.UNAUTHORIZED;
             if (receiver.getIban() == null
@@ -353,7 +376,7 @@ public class ChequeService {
 
     /** Result codes for the redemption algorithm */
     public enum RedemptionResult {
-        SUCCESS, NOT_FOUND, INVALID_STATUS, EXPIRED, UNAUTHORIZED, ALREADY_REDEEMED, ERROR;
+        SUCCESS, NOT_FOUND, INVALID_STATUS, EXPIRED, UNAUTHORIZED, ALREADY_REDEEMED, WRONG_TOKEN, BLOCKED, ERROR;
 
         public String toMessage() {
             return switch (this) {
@@ -363,6 +386,8 @@ public class ChequeService {
                 case EXPIRED          -> "⏰ Ce chèque est expiré et a été marqué automatiquement.";
                 case UNAUTHORIZED     -> "🔒 Votre IBAN ne correspond pas au bénéficiaire de ce chèque.";
                 case ALREADY_REDEEMED -> "⚠️ Ce chèque a déjà été encaissé.";
+                case WRONG_TOKEN      -> "🔐 Code de sécurité incorrect. Vérifiez auprès de l'émetteur.";
+                case BLOCKED          -> "🚫 Chèque bloqué après 3 tentatives erronées. Contactez le support.";
                 case ERROR            -> "❌ Erreur système lors de l'encaissement. Réessayez.";
             };
         }

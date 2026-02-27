@@ -241,7 +241,68 @@
 .avatar-circle {
     -fx-fill: linear-gradient(to bottom right, #EDF2F7, #E2E8F0);
     -fx-stroke: #CBD5E0;
-    -fx-stroke-width: 2;
+    -fx-stroke-width: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SMART CHECK SCANNER STYLES
+   ═══════════════════════════════════════════════════════════ */
+.modern-field-dark {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+    -fx-text-fill: white;
+    -fx-font-size: 14;
+}
+
+.modern-field-dark:focused {
+    -fx-border-color: #38BDF8;
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-primary {
+    -fx-background-color: #38BDF8;
+    -fx-text-fill: #0F172A;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #7DD3FC;
+}
+
+.btn-secondary {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #94A3B8;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #94A3B8;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-outline:hover {
+    -fx-border-color: #475569;
+    -fx-text-fill: white;
 }
 
 .avatar-circle-small {
@@ -1215,7 +1276,9 @@
 .secondary-button:hover {
     -fx-background-color: #F7FAFC;
     -fx-border-color: #CBD5E0;
-}/* ═══════════════════════════════════════════════════════════
+}
+
+/* ═══════════════════════════════════════════════════════════
    CHEQUE MODULE STYLES (Tabs, Pills, Actions)
    ═══════════════════════════════════════════════════════════ */
 
@@ -1372,6 +1435,7 @@
     -fx-font-size: 10px;
     -fx-font-weight: 700;
 }
+
 /* ═══════════════════════════════════════════════════════════
    MODERN TABLE STYLES (Enforced)
    ═══════════════════════════════════════════════════════════ */
@@ -1438,4 +1502,231 @@
     -fx-background-radius: 12;
     -fx-font-size: 10px;
     -fx-font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STATISTICS & ANALYTICS DASHBOARD
+   ═══════════════════════════════════════════════════════════ */
+
+/* Root container for the statistics view */
+.stat-root {
+    -fx-background-color: #F4F6FA;
+}
+
+/* ── Summary Stat Cards ──────────────────────────────────── */
+.stat-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.06), 10, 0, 0, 4);
+    -fx-border-color: #EDF2F7;
+    -fx-border-radius: 16;
+}
+
+.stat-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.15), 14, 0, 0, 6);
+    -fx-border-color: #BEE3F8;
+}
+
+.stat-card-success {
+    -fx-border-color: #C6F6D5;
+}
+
+.stat-card-success:hover {
+    -fx-border-color: #9AE6B4;
+    -fx-effect: dropshadow(gaussian, rgba(72, 187, 120, 0.15), 14, 0, 0, 6);
+}
+
+.stat-card-warning {
+    -fx-border-color: #FEEBC8;
+}
+
+.stat-card-warning:hover {
+    -fx-border-color: #FBD38D;
+    -fx-effect: dropshadow(gaussian, rgba(237, 137, 54, 0.15), 14, 0, 0, 6);
+}
+
+.stat-card-icon {
+    -fx-font-size: 32;
+}
+
+.stat-card-label {
+    -fx-text-fill: #718096;
+    -fx-font-size: 13;
+    -fx-font-weight: 600;
+}
+
+.stat-card-value {
+    -fx-text-fill: #1A202C;
+    -fx-font-size: 30;
+    -fx-font-weight: 800;
+}
+
+.stat-card-value-success {
+    -fx-text-fill: #38A169;
+    -fx-font-size: 30;
+    -fx-font-weight: 800;
+}
+
+.stat-card-value-warning {
+    -fx-text-fill: #DD6B20;
+    -fx-font-size: 30;
+    -fx-font-weight: 800;
+}
+
+/* ── Chart Card Container ────────────────────────────────── */
+.chart-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 8, 0, 0, 3);
+    -fx-border-color: #EDF2F7;
+    -fx-border-radius: 16;
+}
+
+.chart-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.1), 12, 0, 0, 5);
+    -fx-border-color: #E2E8F0;
+}
+
+/* ── Chart Colors ────────────────────────────────────────── */
+/* PieChart / BarChart / LineChart color palette */
+.default-color0.chart-pie {
+    -fx-pie-color: #0A84FF;
+}
+
+.default-color1.chart-pie {
+    -fx-pie-color: #FF6B2C;
+}
+
+.default-color2.chart-pie {
+    -fx-pie-color: #00D4AA;
+}
+
+.default-color3.chart-pie {
+    -fx-pie-color: #A78BFA;
+}
+
+.default-color4.chart-pie {
+    -fx-pie-color: #FFD93D;
+}
+
+.default-color5.chart-pie {
+    -fx-pie-color: #38B2AC;
+}
+
+.default-color6.chart-pie {
+    -fx-pie-color: #ED64A6;
+}
+
+.default-color7.chart-pie {
+    -fx-pie-color: #4299E1;
+}
+
+/* Bar colors */
+.default-color0.chart-bar {
+    -fx-bar-fill: #0A84FF;
+}
+
+.default-color1.chart-bar {
+    -fx-bar-fill: #FF6B2C;
+}
+
+.default-color2.chart-bar {
+    -fx-bar-fill: #00D4AA;
+}
+
+.default-color3.chart-bar {
+    -fx-bar-fill: #A78BFA;
+}
+
+.default-color4.chart-bar {
+    -fx-bar-fill: #FFD93D;
+}
+
+/* Line colors */
+.default-color0.chart-series-line {
+    -fx-stroke: #0A84FF;
+    -fx-stroke-width: 2.5;
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: #0A84FF, #FFFFFF;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+}
+
+.default-color1.chart-series-line {
+    -fx-stroke: #FF6B2C;
+    -fx-stroke-width: 2.5;
+}
+
+.default-color1.chart-line-symbol {
+    -fx-background-color: #FF6B2C, #FFFFFF;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+}
+
+/* ── Chart Area Styling ──────────────────────────────────── */
+.chart-plot-background {
+    -fx-background-color: #FAFBFC;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: #EDF2F7;
+    -fx-stroke-dash-array: 4 4;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: #EDF2F7;
+    -fx-stroke-dash-array: 4 4;
+}
+
+.chart-alternative-row-fill {
+    -fx-fill: transparent;
+}
+
+.chart-alternative-column-fill {
+    -fx-fill: transparent;
+}
+
+/* Legend styling */
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 6 10;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #4A5568;
+    -fx-font-size: 11;
+}
+
+/* Axis styling */
+.axis-label {
+    -fx-text-fill: #718096;
+    -fx-font-size: 11;
+}
+
+.axis .tick-label {
+    -fx-text-fill: #718096;
+    -fx-font-size: 10;
+}
+
+.axis .tick-mark {
+    -fx-stroke: #CBD5E0;
+}
+
+.axis .axis-minor-tick-mark {
+    -fx-stroke: #E2E8F0;
+}
+
+/* PieChart label styling */
+.chart-pie-label {
+    -fx-fill: #4A5568;
+    -fx-font-size: 11;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #CBD5E0;
+    -fx-stroke-width: 1;
 }

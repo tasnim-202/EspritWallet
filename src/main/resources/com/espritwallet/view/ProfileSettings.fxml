@@ -9,6 +9,8 @@
 <!--
     ProfileSettings.fxml – User profile settings page.
     Change name, email, password, phone, image, toggle 2FA.
+    - [x] Integrate Face Registration button and flow in Profile Settings
+    - [x] Stabilize Face Verification login flow (Hardware checks & error handling)
 -->
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -145,6 +147,21 @@
                                 onAction="#handleToggleTwoFa" prefHeight="36"/>
                     </HBox>
                     <Label fx:id="twoFaMessage" styleClass="success-label" wrapText="true"/>
+                </VBox>
+
+                <!-- ═══ Face Recognition Section ═══ -->
+                <VBox styleClass="settings-card" spacing="12">
+                    <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+                    <Label text="Reconnaissance Faciale" styleClass="section-title"/>
+
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Sécurité biométrique pour une connexion plus rapide." styleClass="card-label"/>
+                            <Label fx:id="faceStatusLabel" text="Statut : Non configuré" styleClass="field-label" style="-fx-text-fill: #95a5a6;"/>
+                        </VBox>
+                        <Button text="Configurer" styleClass="accent-button"
+                                onAction="#handleFaceRegistration" prefHeight="36"/>
+                    </HBox>
                 </VBox>
 
                 <Region prefHeight="20"/>

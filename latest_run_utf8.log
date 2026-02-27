@@ -1,0 +1,64 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.espritwallet:EspritWallet >--------------------
+[INFO] Building EspritWallet 3.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> javafx-maven-plugin:0.0.8:run (default-cli) > process-classes @ EspritWallet >>>
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ EspritWallet ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 31 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ EspritWallet ---
+[WARNING] ***********************************************************************************************************************************************************
+[WARNING] * Required filename-based automodules detected: [opencv-4.7.0-0.jar, jbcrypt-0.4.jar]. Please don't publish this project to a public artifact repository! *
+[WARNING] ***********************************************************************************************************************************************************
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< javafx-maven-plugin:0.0.8:run (default-cli) < process-classes @ EspritWallet <<<
+[INFO] 
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- javafx-maven-plugin:0.0.8:run (default-cli) @ EspritWallet ---
+[WARNING] Required filename-based automodules detected. Please don't publish this project to a public artifact repository!
+java : fÚvr. 27, 2026 
+4:44:45 PM 
+javafx.css.CssParser 
+declaration
+Au caractère Ligne:1 : 
+1
++ java "-Dmaven.multiMo
+duleProjectDirectory=."
+ -cp 
+".mvn\wrapper\maven- 
+...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (fÚvr. 27, 202   
+ 6 ...ser declarati    
+on:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+AVERTISSEMENT: CSS 
+Error parsing file:/C:/
+Users/tasni/OneDrive/De
+sktop/EspritWallet%20-%
+20Copy%20with%20face%20
+recognition%20integrati
+on/target/classes/com/e
+spritwallet/css/style.c
+ss: Unexpected 
+function 'repeating-lin
+ear-gradient(' while 
+parsing 
+'-fx-background-color' 
+at [1059,26]

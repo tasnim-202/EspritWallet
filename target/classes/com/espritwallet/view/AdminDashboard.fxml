@@ -50,6 +50,8 @@
                     onAction="#showDigitalChequesTab" maxWidth="210" prefHeight="36"/>
             <Button fx:id="navComplaintsBtn" text="📢  Réclamations" styleClass="admin-nav-btn"
                     onAction="#showComplaintsTab" maxWidth="210" prefHeight="36"/>
+            <Button fx:id="navStatisticsBtn" text="📊  Statistiques" styleClass="admin-nav-btn"
+                    onAction="#showStatisticsTab" maxWidth="210" prefHeight="36"/>
             <Button text="⚙️  Paramètres" styleClass="admin-nav-btn"
                     onAction="#goToProfileSettings" maxWidth="210" prefHeight="36"/>
 
@@ -166,6 +168,11 @@
             <!-- ═══ DIGITAL CHEQUES TAB ═══ -->
             <VBox fx:id="digitalChequesPane" spacing="16" visible="false">
                 <!-- Content will be loaded dynamically -->
+            </VBox>
+
+            <!-- ═══ STATISTICS TAB ═══ -->
+            <VBox fx:id="statisticsPane" spacing="16" visible="false">
+                <!-- Content will be loaded dynamically using showStatisticsTab() -->
             </VBox>
         </StackPane>
     </center>

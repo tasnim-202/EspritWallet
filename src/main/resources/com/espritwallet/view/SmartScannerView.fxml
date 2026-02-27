@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: #0F172A;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.espritwallet.controller.SmartScannerController">
+    <children>
+        <HBox spacing="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <!-- Left Side: Scanner Preview -->
+            <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #1E293B;" HBox.hgrow="ALWAYS">
+                <children>
+                    <Label text="Scanner de Chèque Intelligent" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    
+                    <StackPane fx:id="scannerContainer" style="-fx-border-color: #38BDF8; -fx-border-width: 2; -fx-border-radius: 15; -fx-background-radius: 15; -fx-overflow: hidden;">
+                        <children>
+                            <ImageView fx:id="chequePreview" fitHeight="250.0" fitWidth="450.0" pickOnBounds="true" preserveRatio="true" />
+                            <Rectangle fx:id="scanLine" fill="#38bdf8" height="2.0" width="450.0" visible="false"/>
+                            <VBox fx:id="uploadPrompt" alignment="CENTER" spacing="10.0">
+                                <Label text="📷" style="-fx-font-size: 40px;"/>
+                                <Label text="Déposez votre chèque ici ou cliquez pour parcourir" style="-fx-text-fill: #94A3B8;"/>
+                                <Button onAction="#handleUpload" styleClass="btn-secondary" text="Sélectionner une image" />
+                            </VBox>
+                        </children>
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                    </StackPane>
+                    
+                    <Label text="Formats supportés: PNG, JPG (Max 5MB)" style="-fx-text-fill: #475569; -fx-font-size: 11px;"/>
+                </children>
+                <padding>
+                    <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                </padding>
+            </VBox>
+
+            <!-- Right Side: Extracted Data (Glassmorphism) -->
+            <VBox prefWidth="300.0" spacing="20.0" style="-fx-background-color: rgba(30, 41, 59, 0.7); -fx-backdrop-filter: blur(10px); -fx-border-color: rgba(255, 255, 255, 0.1); -fx-border-width: 0 0 0 1;">
+                <children>
+                    <Label text="Résultats de l'Exraction" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    
+                    <VBox spacing="15.0">
+                        <children>
+                            <VBox spacing="5.0">
+                                <Label text="MONTANT EXTRACT" style="-fx-text-fill: #94A3B8; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                <TextField fx:id="extractedAmount" promptText="En attente..." styleClass="modern-field-dark"/>
+                            </VBox>
+                            
+                            <VBox spacing="5.0">
+                                <Label text="IBAN DÉTECTÉ" style="-fx-text-fill: #94A3B8; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                <TextField fx:id="extractedIban" promptText="En attente..." styleClass="modern-field-dark"/>
+                            </VBox>
+
+                            <VBox fx:id="bankInfoBox" spacing="10.0" visible="false">
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <ImageView fx:id="bankLogo" fitHeight="24.0" fitWidth="24.0" />
+                                    <Label fx:id="bankName" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                                </HBox>
+                            </VBox>
+                            
+                            <VBox spacing="5.0">
+                                <Label text="DATE D'ÉCHÉANCE" style="-fx-text-fill: #94A3B8; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                <DatePicker fx:id="extractedDate" promptText="JJ/MM/AAAA" />
+                            </VBox>
+                        </children>
+                    </VBox>
+                    
+                    <Region VBox.vgrow="ALWAYS" />
+                    
+                    <Button maxWidth="Infinity" onAction="#handleConfirm" styleClass="btn-primary" text="Confirmer et Remplir" />
+                    <Button maxWidth="Infinity" onAction="#handleCancel" styleClass="btn-outline" text="Annuler" />
+                </children>
+                <padding>
+                    <Insets bottom="30.0" left="25.0" right="25.0" top="30.0" />
+                </padding>
+            </VBox>
+        </HBox>
+    </children>
+</AnchorPane>

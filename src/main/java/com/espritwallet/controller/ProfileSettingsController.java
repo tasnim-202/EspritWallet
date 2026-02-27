@@ -55,6 +55,9 @@ public class ProfileSettingsController implements Initializable {
     @FXML private Button verifyEmailBtn;
     @FXML private Label verifiedBadge;
     @FXML private Label unverifiedBadge;
+    
+    // ── Face Recognition ────────────────────────────────────
+    @FXML private Label faceStatusLabel;
 
     private final UserDAO userDAO = new UserDAO();
     private final com.espritwallet.dao.OtpDAO otpDAO = new com.espritwallet.dao.OtpDAO();
@@ -87,6 +90,9 @@ public class ProfileSettingsController implements Initializable {
 
         // Email Verification Status
         updateEmailVerificationUi(user.isEmailVerified());
+
+        // Face Recognition Status
+        updateFaceStatusDisplay(user.getFaceModelPath());
 
         profileMessage.setText("");
         passwordMessage.setText("");
@@ -212,7 +218,15 @@ public class ProfileSettingsController implements Initializable {
         }
 
         // Verify current password
-        if (!currentPw.equals(user.getPasswordHash())) {
+        boolean pwMatch = false;
+        String hashed = user.getPasswordHash();
+        if (hashed != null && (hashed.startsWith("$2a$") || hashed.startsWith("$2y$"))) {
+            pwMatch = org.mindrot.jbcrypt.BCrypt.checkpw(currentPw, hashed);
+        } else {
+            pwMatch = currentPw.equals(hashed);
+        }
+
+        if (!pwMatch) {
             passwordMessage.setText("❌ Mot de passe actuel incorrect.");
             passwordMessage.setStyle("-fx-text-fill: #FF3B5C;");
             return;
@@ -321,6 +335,47 @@ public class ProfileSettingsController implements Initializable {
             unverifiedBadge.setManaged(true);
             verifyEmailBtn.setVisible(true);
             verifyEmailBtn.setManaged(true);
+        }
+    }
+
+    @FXML
+    private void handleFaceRegistration() {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/com/espritwallet/view/FaceRegistrationView.fxml"));
+            javafx.scene.Parent root = loader.load();
+            
+            FaceRegistrationController controller = loader.getController();
+            controller.initData(SessionManager.getCurrentUser());
+            
+            Stage popupStage = new Stage();
+            popupStage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+            popupStage.setTitle("Enregistrement Facial");
+            popupStage.setScene(new javafx.scene.Scene(root));
+            
+            // Refresh status when window closed
+            popupStage.setOnHidden(e -> {
+                User updatedUser = userDAO.findById(SessionManager.getCurrentUser().getId());
+                if (updatedUser != null) {
+                    SessionManager.setCurrentUser(updatedUser);
+                    updateFaceStatusDisplay(updatedUser.getFaceModelPath());
+                }
+            });
+            
+            popupStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            profileMessage.setText("❌ Erreur: " + (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()));
+            profileMessage.setStyle("-fx-text-fill: #FF3B5C;");
+        }
+    }
+
+    private void updateFaceStatusDisplay(String modelPath) {
+        if (modelPath != null && !modelPath.trim().isEmpty()) {
+            faceStatusLabel.setText("Statut : ✅ Configuré");
+            faceStatusLabel.setStyle("-fx-text-fill: #00B074;");
+        } else {
+            faceStatusLabel.setText("Statut : ❌ Non configuré");
+            faceStatusLabel.setStyle("-fx-text-fill: #95a5a6;");
         }
     }
 }

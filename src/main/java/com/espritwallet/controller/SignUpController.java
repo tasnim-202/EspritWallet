@@ -131,6 +131,12 @@ public class SignUpController implements Initializable {
                 phone.isEmpty() ? null : phone, "USER");
         user.setProfileImage(selectedImagePath);
         user.setEmailVerified(false);
+        
+        // Auto-generate IBAN for new users
+        user.setIban(IbanUtil.generateIban());
+        user.setBankId(1); // Esprit Bank by default
+        user.setBalance(0.0);
+        user.setRevenu(0.0);
 
         boolean success = userDAO.register(user);
         if (!success) {

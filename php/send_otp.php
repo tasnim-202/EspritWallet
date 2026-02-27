@@ -51,6 +51,11 @@ if ($purpose === 'LOGIN_2FA') {
     $heading = 'Vérification en deux étapes';
     $message_text = 'Utilisez ce code pour compléter votre connexion :';
 }
+elseif ($purpose === 'PASSWORD_RESET') {
+    $subject = 'ESPRIT WALLET – Réinitialisation du mot de passe';
+    $heading = 'Réinitialisation du mot de passe';
+    $message_text = 'Utilisez ce code pour réinitialiser votre mot de passe :';
+}
 else {
     $subject = 'ESPRIT WALLET – Vérification de votre email';
     $heading = 'Vérification de votre email';

@@ -1,0 +1,213 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.espritwallet:EspritWallet >--------------------
+[INFO] Building EspritWallet 3.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ EspritWallet ---
+[INFO] Deleting C:\Users\sahli\OneDrive\Desktop\EspritWallet\target
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ EspritWallet ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 28 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ EspritWallet ---
+[WARNING] ***********************************************************************************************************************************************************
+[WARNING] * Required filename-based automodules detected: [opencv-4.7.0-0.jar, jbcrypt-0.4.jar]. Please don't publish this project to a public artifact repository! *
+[WARNING] ***********************************************************************************************************************************************************
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 95 source files with javac [debug target 17 module-path] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[4,23] package org.opencv.face does not exist
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[16,13] cannot find symbol
+  symbol:   class LBPHFaceRecognizer
+  location: class com.espritwallet.services.FaceService
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[17,16] package java.awt.image is not visible
+  (package java.awt.image is declared in module java.desktop, but module com.espritwallet does not read it)
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/model/DossierClient.java:[46,17] cannot find symbol
+  symbol:   method analyserDossier(double,double,int)
+  location: variable u of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/AdminDashboardController.java:[114,33] cannot find symbol
+  symbol:   method findById(int)
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/AdminDashboardController.java:[286,32] cannot find symbol
+  symbol:   method getAllUsers()
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/AdminDashboardController.java:[315,24] cannot find symbol
+  symbol:   method adminUpdateUser(com.espritwallet.model.User)
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/AdminDashboardController.java:[354,53] cannot find symbol
+  symbol:   method deleteUser(int)
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[77,44] cannot find symbol
+  symbol:   method findByIban(java.lang.String)
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[80,58] cannot find symbol
+  symbol:   method getBankId()
+  location: variable internalReceiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[164,30] cannot find symbol
+  symbol:   method findById(int)
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[166,37] cannot find symbol
+  symbol:   method getBalance()
+  location: variable sender of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[173,36] cannot find symbol
+  symbol:   method findByIban(java.lang.String)
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[176,45] cannot find symbol
+  symbol:   method getBalance()
+  location: variable receiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[327,36] cannot find symbol
+  symbol:   method findById(int)
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[329,25] cannot find symbol
+  symbol:   method getIban()
+  location: variable receiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[330,33] cannot find symbol
+  symbol:   method getIban()
+  location: variable receiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[340,41] cannot find symbol
+  symbol:   method getBalance()
+  location: variable receiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeController.java:[224,31] cannot find symbol
+  symbol:   method getIban()
+  location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeController.java:[269,17] cannot find symbol
+  symbol:   method getIban()
+  location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeController.java:[269,44] cannot find symbol
+  symbol:   method getIban()
+  location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeController.java:[270,66] cannot find symbol
+  symbol:   method getIban()
+  location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ApplyCreditFormController.java:[73,47] cannot find symbol
+  symbol:   method getRevenu()
+  location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeFormController.java:[188,68] cannot find symbol
+  symbol:   method getBankId()
+  location: class com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[32,27] cannot find symbol
+  symbol:   variable LBPHFaceRecognizer
+  location: class com.espritwallet.services.FaceService
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/CreditRequestController.java:[53,21] cannot find symbol
+  symbol:   method getRevenu()
+  location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/CreditRequestController.java:[54,56] cannot find symbol
+  symbol:   method getRevenu()
+  location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ForgotPasswordController.java:[66,29] cannot find symbol
+  symbol:   method findByEmail(java.lang.String)
+  location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[76,33] cannot find symbol
+  symbol:   class Stage
+  location: class com.espritwallet.controller.FaceVerificationController
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[76,48] cannot find symbol
+  symbol:   class Stage
+  location: class com.espritwallet.controller.FaceVerificationController
+[INFO] 30 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.007 s
+[INFO] Finished at: 2026-02-22T01:02:32+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project EspritWallet: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[4,23] package org.opencv.face does not exist
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[16,13] cannot find symbol
+[ERROR]   symbol:   class LBPHFaceRecognizer
+[ERROR]   location: class com.espritwallet.services.FaceService
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[17,16] package java.awt.image is not visible
+[ERROR]   (package java.awt.image is declared in module java.desktop, but module com.espritwallet does not read it)
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/model/DossierClient.java:[46,17] cannot find symbol
+[ERROR]   symbol:   method analyserDossier(double,double,int)
+[ERROR]   location: variable u of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/AdminDashboardController.java:[114,33] cannot find symbol
+[ERROR]   symbol:   method findById(int)
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/AdminDashboardController.java:[286,32] cannot find symbol
+[ERROR]   symbol:   method getAllUsers()
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/AdminDashboardController.java:[315,24] cannot find symbol
+[ERROR]   symbol:   method adminUpdateUser(com.espritwallet.model.User)
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/AdminDashboardController.java:[354,53] cannot find symbol
+[ERROR]   symbol:   method deleteUser(int)
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[77,44] cannot find symbol
+[ERROR]   symbol:   method findByIban(java.lang.String)
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[80,58] cannot find symbol
+[ERROR]   symbol:   method getBankId()
+[ERROR]   location: variable internalReceiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[164,30] cannot find symbol
+[ERROR]   symbol:   method findById(int)
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[166,37] cannot find symbol
+[ERROR]   symbol:   method getBalance()
+[ERROR]   location: variable sender of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[173,36] cannot find symbol
+[ERROR]   symbol:   method findByIban(java.lang.String)
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[176,45] cannot find symbol
+[ERROR]   symbol:   method getBalance()
+[ERROR]   location: variable receiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[327,36] cannot find symbol
+[ERROR]   symbol:   method findById(int)
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[329,25] cannot find symbol
+[ERROR]   symbol:   method getIban()
+[ERROR]   location: variable receiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[330,33] cannot find symbol
+[ERROR]   symbol:   method getIban()
+[ERROR]   location: variable receiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/service/ChequeService.java:[340,41] cannot find symbol
+[ERROR]   symbol:   method getBalance()
+[ERROR]   location: variable receiver of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeController.java:[224,31] cannot find symbol
+[ERROR]   symbol:   method getIban()
+[ERROR]   location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeController.java:[269,17] cannot find symbol
+[ERROR]   symbol:   method getIban()
+[ERROR]   location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeController.java:[269,44] cannot find symbol
+[ERROR]   symbol:   method getIban()
+[ERROR]   location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeController.java:[270,66] cannot find symbol
+[ERROR]   symbol:   method getIban()
+[ERROR]   location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ApplyCreditFormController.java:[73,47] cannot find symbol
+[ERROR]   symbol:   method getRevenu()
+[ERROR]   location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ChequeFormController.java:[188,68] cannot find symbol
+[ERROR]   symbol:   method getBankId()
+[ERROR]   location: class com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/services/FaceService.java:[32,27] cannot find symbol
+[ERROR]   symbol:   variable LBPHFaceRecognizer
+[ERROR]   location: class com.espritwallet.services.FaceService
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/CreditRequestController.java:[53,21] cannot find symbol
+[ERROR]   symbol:   method getRevenu()
+[ERROR]   location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/CreditRequestController.java:[54,56] cannot find symbol
+[ERROR]   symbol:   method getRevenu()
+[ERROR]   location: variable user of type com.espritwallet.model.User
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/ForgotPasswordController.java:[66,29] cannot find symbol
+[ERROR]   symbol:   method findByEmail(java.lang.String)
+[ERROR]   location: variable userDAO of type com.espritwallet.dao.UserDAO
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[76,33] cannot find symbol
+[ERROR]   symbol:   class Stage
+[ERROR]   location: class com.espritwallet.controller.FaceVerificationController
+[ERROR] /C:/Users/sahli/OneDrive/Desktop/EspritWallet/src/main/java/com/espritwallet/controller/FaceVerificationController.java:[76,48] cannot find symbol
+[ERROR]   symbol:   class Stage
+[ERROR]   location: class com.espritwallet.controller.FaceVerificationController
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

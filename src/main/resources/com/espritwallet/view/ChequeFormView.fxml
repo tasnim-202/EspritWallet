@@ -15,11 +15,13 @@
         <StackPane style="-fx-background-color: linear-gradient(to bottom right, #4A90E2, #63B3ED); -fx-background-radius: 18; -fx-padding: 12;">
             <Label text="💎" style="-fx-font-size: 32px;"/>
         </StackPane>
-        <VBox spacing="4">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
             <Label text="Nouveau Chèque" styleClass="popup-title"/>
             <Label text="Le chèque sera soumis à validation administrateur avant traitement" styleClass="popup-subtitle"
                    style="-fx-text-fill: #F59E0B; -fx-font-weight: 700;"/>
         </VBox>
+        <Button text="✨ Auto-Remplissage" onAction="#handleOpenScanner" 
+                style="-fx-background-color: #0F172A; -fx-text-fill: #38BDF8; -fx-border-color: #38BDF8; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 10 18; -fx-font-weight: bold; -fx-cursor: hand;"/>
     </HBox>
 
     <!-- Content Outer Wrapper -->

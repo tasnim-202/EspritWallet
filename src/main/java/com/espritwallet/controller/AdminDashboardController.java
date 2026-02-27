@@ -41,6 +41,7 @@ public class AdminDashboardController implements Initializable {
     @FXML private Button navChequesBtn;
     @FXML private Button navDigitalChequesBtn;
     @FXML private Button navComplaintsBtn;
+    @FXML private Button navStatisticsBtn;
 
     // ── Content panes ───────────────────────────────────────
     @FXML private StackPane contentStack;
@@ -50,6 +51,7 @@ public class AdminDashboardController implements Initializable {
     @FXML private VBox chequesPane;
     @FXML private VBox digitalChequesPane;
     @FXML private VBox complaintsPane;
+    @FXML private VBox statisticsPane;
 
     // ── Users table ─────────────────────────────────────────
     @FXML private TableView<User> usersTable;
@@ -183,38 +185,40 @@ public class AdminDashboardController implements Initializable {
     // ── TAB SWITCHING ───────────────────────────────────────
     @FXML
     private void showUsersTab() {
-        usersPane.setVisible(true); accountsPane.setVisible(false); creditsPane.setVisible(false); chequesPane.setVisible(false); complaintsPane.setVisible(false);
+        usersPane.setVisible(true); accountsPane.setVisible(false); creditsPane.setVisible(false); chequesPane.setVisible(false); complaintsPane.setVisible(false); digitalChequesPane.setVisible(false); statisticsPane.setVisible(false);
         navUsersBtn.getStyleClass().add("active");
         navAccountsBtn.getStyleClass().remove("active");
         navCreditsBtn.getStyleClass().remove("active");
         navChequesBtn.getStyleClass().remove("active");
         navDigitalChequesBtn.getStyleClass().remove("active");
         navComplaintsBtn.getStyleClass().remove("active");
-        refreshUsers();
+        navStatisticsBtn.getStyleClass().remove("active");
         refreshUsers();
     }
 
     @FXML
     private void showAccountsTab() {
-        usersPane.setVisible(false); accountsPane.setVisible(true); creditsPane.setVisible(false); chequesPane.setVisible(false); complaintsPane.setVisible(false); digitalChequesPane.setVisible(false);
+        usersPane.setVisible(false); accountsPane.setVisible(true); creditsPane.setVisible(false); chequesPane.setVisible(false); complaintsPane.setVisible(false); digitalChequesPane.setVisible(false); statisticsPane.setVisible(false);
         navAccountsBtn.getStyleClass().add("active");
         navUsersBtn.getStyleClass().remove("active");
         navCreditsBtn.getStyleClass().remove("active");
         navChequesBtn.getStyleClass().remove("active");
         navDigitalChequesBtn.getStyleClass().remove("active");
         navComplaintsBtn.getStyleClass().remove("active");
+        navStatisticsBtn.getStyleClass().remove("active");
         refreshAccounts();
     }
 
     @FXML
     private void showCreditsTab() {
-        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(true); chequesPane.setVisible(false); complaintsPane.setVisible(false); digitalChequesPane.setVisible(false);
+        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(true); chequesPane.setVisible(false); complaintsPane.setVisible(false); digitalChequesPane.setVisible(false); statisticsPane.setVisible(false);
         navCreditsBtn.getStyleClass().add("active");
         navUsersBtn.getStyleClass().remove("active");
         navAccountsBtn.getStyleClass().remove("active");
         navChequesBtn.getStyleClass().remove("active");
         navDigitalChequesBtn.getStyleClass().remove("active");
         navComplaintsBtn.getStyleClass().remove("active");
+        navStatisticsBtn.getStyleClass().remove("active");
         
         try {
             javafx.scene.Node view = javafx.fxml.FXMLLoader.load(getClass().getResource("/com/espritwallet/view/AdminCreditDashboard.fxml"));
@@ -226,7 +230,7 @@ public class AdminDashboardController implements Initializable {
 
     @FXML
     private void showChequesTab() {
-        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(false); complaintsPane.setVisible(false); digitalChequesPane.setVisible(false);
+        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(false); complaintsPane.setVisible(false); digitalChequesPane.setVisible(false); statisticsPane.setVisible(false);
         chequesPane.setVisible(true);
         navChequesBtn.getStyleClass().add("active");
         navUsersBtn.getStyleClass().remove("active");
@@ -234,6 +238,7 @@ public class AdminDashboardController implements Initializable {
         navCreditsBtn.getStyleClass().remove("active");
         navDigitalChequesBtn.getStyleClass().remove("active");
         navComplaintsBtn.getStyleClass().remove("active");
+        navStatisticsBtn.getStyleClass().remove("active");
 
         try {
             javafx.scene.Node view = javafx.fxml.FXMLLoader.load(getClass().getResource("/com/espritwallet/view/AdminChequesView.fxml"));
@@ -245,7 +250,7 @@ public class AdminDashboardController implements Initializable {
 
     @FXML
     private void showComplaintsTab() {
-        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(false); chequesPane.setVisible(false); digitalChequesPane.setVisible(false);
+        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(false); chequesPane.setVisible(false); digitalChequesPane.setVisible(false); statisticsPane.setVisible(false);
         complaintsPane.setVisible(true);
         navComplaintsBtn.getStyleClass().add("active");
         navUsersBtn.getStyleClass().remove("active");
@@ -253,6 +258,7 @@ public class AdminDashboardController implements Initializable {
         navCreditsBtn.getStyleClass().remove("active");
         navChequesBtn.getStyleClass().remove("active");
         navDigitalChequesBtn.getStyleClass().remove("active");
+        navStatisticsBtn.getStyleClass().remove("active");
 
         try {
             javafx.scene.Node view = javafx.fxml.FXMLLoader.load(getClass().getResource("/com/espritwallet/view/AdminComplaintsView.fxml"));
@@ -264,7 +270,7 @@ public class AdminDashboardController implements Initializable {
 
     @FXML
     private void showDigitalChequesTab() {
-        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(false); chequesPane.setVisible(false); complaintsPane.setVisible(false);
+        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(false); chequesPane.setVisible(false); complaintsPane.setVisible(false); statisticsPane.setVisible(false);
         digitalChequesPane.setVisible(true);
         navDigitalChequesBtn.getStyleClass().add("active");
         navUsersBtn.getStyleClass().remove("active");
@@ -272,10 +278,31 @@ public class AdminDashboardController implements Initializable {
         navCreditsBtn.getStyleClass().remove("active");
         navChequesBtn.getStyleClass().remove("active");
         navComplaintsBtn.getStyleClass().remove("active");
+        navStatisticsBtn.getStyleClass().remove("active");
 
         try {
             javafx.scene.Node view = javafx.fxml.FXMLLoader.load(getClass().getResource("/com/espritwallet/view/AdminDigitalChequesView.fxml"));
             digitalChequesPane.getChildren().setAll(view);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void showStatisticsTab() {
+        usersPane.setVisible(false); accountsPane.setVisible(false); creditsPane.setVisible(false); chequesPane.setVisible(false); complaintsPane.setVisible(false); digitalChequesPane.setVisible(false);
+        statisticsPane.setVisible(true);
+        navStatisticsBtn.getStyleClass().add("active");
+        navUsersBtn.getStyleClass().remove("active");
+        navAccountsBtn.getStyleClass().remove("active");
+        navCreditsBtn.getStyleClass().remove("active");
+        navChequesBtn.getStyleClass().remove("active");
+        navComplaintsBtn.getStyleClass().remove("active");
+        navDigitalChequesBtn.getStyleClass().remove("active");
+
+        try {
+            javafx.scene.Node view = javafx.fxml.FXMLLoader.load(getClass().getResource("/com/espritwallet/view/AdminStatisticsView.fxml"));
+            statisticsPane.getChildren().setAll(view);
         } catch (java.io.IOException e) {
             e.printStackTrace();
         }

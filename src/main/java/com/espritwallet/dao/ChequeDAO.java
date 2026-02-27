@@ -15,8 +15,8 @@ public class ChequeDAO {
     }
 
     public boolean create(Cheque cheque) {
-        String sql = "INSERT INTO cheques (cheque_number, sender_id, receiver_iban, receiver_bank_id, amount, issue_date, expiry_date, status, clearing_status, description, clearing_reference) "
-                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO cheques (cheque_number, sender_id, receiver_iban, receiver_bank_id, amount, issue_date, expiry_date, status, clearing_status, description, clearing_reference, secure_token) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = getConn();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
@@ -31,6 +31,7 @@ public class ChequeDAO {
             ps.setString(9, cheque.getClearingStatus().name());
             ps.setString(10, cheque.getDescription());
             ps.setString(11, cheque.getClearingReference());
+            ps.setString(12, cheque.getSecureToken());
 
             int rows = ps.executeUpdate();
             if (rows > 0) {
@@ -247,8 +248,36 @@ public class ChequeDAO {
         if (!rs.wasNull()) c.setAdminId(adminId);
         c.setClearingReference(rs.getString("clearing_reference"));
         c.setDescription(rs.getString("description"));
+        try { c.setSecureToken(rs.getString("secure_token")); } catch (SQLException ignored) {}
+        try { c.setFailedAttempts(rs.getInt("failed_attempts")); } catch (SQLException ignored) {}
         Timestamp tc = rs.getTimestamp("created_at");
         if (tc != null) c.setCreatedAt(tc.toLocalDateTime());
         return c;
+    }
+
+    /** Increment the failed_attempts counter for a cheque */
+    public boolean incrementFailedAttempts(int chequeId) {
+        String sql = "UPDATE cheques SET failed_attempts = failed_attempts + 1 WHERE id = ?";
+        try (Connection conn = getConn();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, chequeId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    /** Block a cheque by setting status to CANCELLED */
+    public boolean blockCheque(int chequeId) {
+        String sql = "UPDATE cheques SET status = 'CANCELLED' WHERE id = ?";
+        try (Connection conn = getConn();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, chequeId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 }

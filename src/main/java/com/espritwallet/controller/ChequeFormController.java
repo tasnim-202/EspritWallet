@@ -97,7 +97,15 @@ public class ChequeFormController {
     private void setupListeners() {
         // Auto-detect bank from IBAN prefix
         accField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null && newVal.length() >= 10) autoDetectBank(newVal);
+            if (newVal != null && newVal.length() >= 10) {
+                // Assuming SessionManager.getCurrentUser().getBankId() returns an Integer
+                // and we want to compare it as a String with "1"
+                if (SessionManager.getCurrentUser() != null &&
+                    SessionManager.getCurrentUser().getBankId() != null &&
+                    !String.valueOf(SessionManager.getCurrentUser().getBankId()).equals("1")) {
+                    autoDetectBank(newVal);
+                }
+            }
         });
 
         // Real-time amount validation
@@ -184,8 +192,9 @@ public class ChequeFormController {
             if (!InputValidator.isValidExpiryDate(echDate))
                 throw new Exception("La date d'échéance doit être entre aujourd'hui et 6 mois.");
 
-            boolean isInterbank =
-                    bank.getId() != SessionManager.getCurrentUser().getBankId();
+            Integer userBankId = SessionManager.getCurrentUser().getBankId();
+            boolean isInterbank = userBankId == null
+                    || !Integer.valueOf(bank.getId()).equals(userBankId);
 
             if (!InputValidator.isValidAmount(amount, currentBalance, isInterbank)) {
                 if (amount < 500)
@@ -215,7 +224,8 @@ public class ChequeFormController {
                 close();
                 showPendingConfirmation(cheque);   // Inform user about pending status
             } else {
-                throw new Exception("Erreur lors de la création du chèque. Vérifiez votre solde.");
+                // If balance check passed but this failed, it's likely a DB error (missing columns)
+                throw new Exception("Échec de la création. Vérifiez votre solde ET assurez-vous d'avoir exécuté le script SQL (secure_token).");
             }
 
         } catch (Exception e) {
@@ -333,6 +343,41 @@ public class ChequeFormController {
 
     @FXML
     private void handleCancel() { close(); }
+
+    @FXML
+    private void handleOpenScanner() {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                getClass().getResource("/com/espritwallet/view/SmartScannerView.fxml")
+            );
+            javafx.scene.Parent root = loader.load();
+            
+            SmartScannerController controller = loader.getController();
+            controller.setOnDataConfirmed(data -> {
+                javafx.application.Platform.runLater(() -> {
+                    amountField.setText(data.get("amount"));
+                    accField.setText(data.get("iban"));
+                    try {
+                        dateEch.setValue(java.time.LocalDate.parse(data.get("date")));
+                    } catch (Exception e) {
+                        // fallback if date format is odd
+                    }
+                    // Trigger any validation listeners
+                    validateAmountRealTime(); 
+                });
+            });
+            
+            Stage stage = new Stage();
+            stage.setTitle("Scanner de Chèque Intelligent");
+            stage.setScene(new javafx.scene.Scene(root));
+            stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+            
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+            showError("Impossible d'ouvrir le scanner.");
+        }
+    }
 
     private void close() {
         Stage stage = (Stage) amountField.getScene().getWindow();

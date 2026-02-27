@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<!--
+    AdminStatisticsView.fxml – Statistics & Analytics Dashboard
+    Contains summary cards, PieCharts, LineChart, and BarChart.
+    Controller: AdminStatisticsController
+-->
+<ScrollPane fitToWidth="true" styleClass="form-scroll"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.espritwallet.controller.AdminStatisticsController">
+
+    <VBox spacing="20" styleClass="stat-root">
+        <padding><Insets top="10" right="10" bottom="20" left="10"/></padding>
+
+        <!-- ═══ HEADER ═══ -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="📊 Statistiques &amp; Analytiques" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🔄  Rafraîchir" styleClass="accent-button"
+                    onAction="#handleRefresh" prefHeight="36"/>
+        </HBox>
+
+        <!-- ═══ SUMMARY CARDS ═══ -->
+        <HBox spacing="20" alignment="CENTER">
+            <!-- Total Users Card -->
+            <VBox styleClass="stat-card" alignment="CENTER" spacing="6"
+                  HBox.hgrow="ALWAYS" minHeight="110">
+                <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+                <Label text="👥" styleClass="stat-card-icon"/>
+                <Label text="Total Utilisateurs" styleClass="stat-card-label"/>
+                <Label fx:id="totalUsersLabel" text="0" styleClass="stat-card-value"/>
+            </VBox>
+
+            <!-- Active Users Card -->
+            <VBox styleClass="stat-card stat-card-success" alignment="CENTER" spacing="6"
+                  HBox.hgrow="ALWAYS" minHeight="110">
+                <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+                <Label text="✅" styleClass="stat-card-icon"/>
+                <Label text="Comptes Actifs" styleClass="stat-card-label"/>
+                <Label fx:id="activeUsersLabel" text="0" styleClass="stat-card-value-success"/>
+            </VBox>
+
+            <!-- Suspended Users Card -->
+            <VBox styleClass="stat-card stat-card-warning" alignment="CENTER" spacing="6"
+                  HBox.hgrow="ALWAYS" minHeight="110">
+                <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+                <Label text="🚫" styleClass="stat-card-icon"/>
+                <Label text="Comptes Suspendus" styleClass="stat-card-label"/>
+                <Label fx:id="suspendedUsersLabel" text="0" styleClass="stat-card-value-warning"/>
+            </VBox>
+        </HBox>
+
+        <!-- ═══ ROW 1: PIE CHARTS ═══ -->
+        <HBox spacing="20">
+            <!-- Active vs Inactive PieChart -->
+            <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" minHeight="320">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="Actifs vs Suspendus" styleClass="section-title"/>
+                <PieChart fx:id="statusPieChart" legendSide="BOTTOM"
+                          labelsVisible="true" VBox.vgrow="ALWAYS"
+                          prefHeight="260" animated="true"/>
+            </VBox>
+
+            <!-- Account Type Distribution PieChart -->
+            <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" minHeight="320">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="Types de Comptes" styleClass="section-title"/>
+                <PieChart fx:id="accountTypePieChart" legendSide="BOTTOM"
+                          labelsVisible="true" VBox.vgrow="ALWAYS"
+                          prefHeight="260" animated="true"/>
+            </VBox>
+        </HBox>
+
+        <!-- ═══ ROW 2: LINE + BAR CHARTS ═══ -->
+        <HBox spacing="20">
+            <!-- New Users Per Month LineChart -->
+            <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" minHeight="320">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="Nouveaux Utilisateurs / Mois" styleClass="section-title"/>
+                <LineChart fx:id="newUsersLineChart" VBox.vgrow="ALWAYS"
+                           prefHeight="260" animated="true"
+                           createSymbols="true">
+                    <xAxis><CategoryAxis label="Mois"/></xAxis>
+                    <yAxis><NumberAxis label="Utilisateurs" minorTickVisible="false"/></yAxis>
+                </LineChart>
+            </VBox>
+
+            <!-- Top 5 Users by Balance BarChart -->
+            <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" minHeight="320">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="Top 5 – Solde le Plus Élevé" styleClass="section-title"/>
+                <BarChart fx:id="topBalancesBarChart" VBox.vgrow="ALWAYS"
+                          prefHeight="260" animated="true"
+                          barGap="4" categoryGap="20">
+                    <xAxis><CategoryAxis label="Utilisateur"/></xAxis>
+                    <yAxis><NumberAxis label="Solde (TND)" minorTickVisible="false"/></yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <!-- ═══ ROW 3: TRANSACTIONS LINE CHART ═══ -->
+        <VBox styleClass="chart-card" minHeight="320">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label text="Transactions / Mois" styleClass="section-title"/>
+            <LineChart fx:id="transactionsLineChart" VBox.vgrow="ALWAYS"
+                       prefHeight="260" animated="true"
+                       createSymbols="true">
+                <xAxis><CategoryAxis label="Mois"/></xAxis>
+                <yAxis><NumberAxis label="Nombre" minorTickVisible="false"/></yAxis>
+            </LineChart>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

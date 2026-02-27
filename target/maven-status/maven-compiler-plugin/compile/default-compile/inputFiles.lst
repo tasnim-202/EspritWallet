@@ -1,87 +1,100 @@
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\AdminDashboardController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\EcheanceDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\DigitalSignatureUtil.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\CreditApplication.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\SceneSwitcher.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\CreditUpdateCommand.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\service\CreditService.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\service\ChequeService.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\UserComplaintController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\DashboardController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\ForgotPasswordController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\security\PasswordValidator.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\AnimationUtil.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Retard.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\OtpDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\User.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Card.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\ApplyCreditFormController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Cheque.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\ImageUtil.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\AccountDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\CreditApplicationDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\security\LoginAttemptTracker.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\LoginController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\RetardDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Account.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Complaint.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\CardFormController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\CreditDashboardDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\CreditDeleteDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\ChequeDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Echeance.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\CreditController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\security\InputValidator.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\DossierClient.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\UserCreditDashboardController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\CreditCardRow.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\EmailService.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\ComplaintDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\UserDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\ComplaintResponse.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\CardController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\ComplaintResponseDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Credit.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\CreditDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\DossierClientDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\MainApp.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\EncryptionUtil.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\OtpVerificationController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\AdminCreditDashboardController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\SignUpController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\ComplaintAttachmentDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\AdminComplaintsController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\OtpCode.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\service\CardService.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\module-info.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\ValidationUtil.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\TransferController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\CreditEditDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\SessionManager.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\ChequeNumeriqueDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\security\RoleGuard.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\AdminChequeController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\ChequeController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\ComplaintAttachment.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\security\InputSanitizer.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\OtpUtil.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\BankDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\EditCreditController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Bank.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\PaiementDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\ChequeNumerique.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\ConfirmationCheque.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\SchemaFixer.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\service\ClearingService.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\ComplaintDetailsController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\ProfileSettingsController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\model\Paiement.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\PDFGenerator.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\TableDiag.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\CreditRequestController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\DbDiagnostic.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\ComplaintFormController.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\security\FraudChecker.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\dao\ConfirmationChequeDAO.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\utils\DatabaseConnection.java
-C:\Users\sahli\OneDrive\Desktop\EspritWallet\src\main\java\com\espritwallet\controller\ChequeFormController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\CreditDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\ComplaintResponse.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\CreditApplication.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\service\DigitalChequeService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\UserComplaintController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\services\FaceService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\DatabaseConnection.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\UserDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\CreditUpdateCommand.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\User.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\ChequeNumerique.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Cheque.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\CreditDeleteDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\ProfileSettingsController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\security\FraudChecker.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\CreditRequestController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\ComplaintAttachmentDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Bank.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\ChequeDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\PaiementDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\AdminChequeController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\service\ClearingService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\DbDiagnostic.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\ConfirmationCheque.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\CreditCardRow.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\OtpUtil.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\CreditEditDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\PDFGenerator.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\CreditController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\AccountDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\ConfirmationChequeDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\FaceVerificationController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\TransferController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Account.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\RetardDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\service\StatisticsService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\OtpCode.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Paiement.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\SessionManager.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\CardFormController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\ApplyCreditFormController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Credit.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\BankDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\ChequeFormController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\DashboardController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\AnimationUtil.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Retard.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\ComplaintDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\service\ChequeService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\EmailService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\SceneSwitcher.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\EncryptionUtil.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\service\CreditService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\EditCreditController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\OtpDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\ComplaintDetailsController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\SchemaFixer.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\ValidationUtil.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\CardController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\FaceRegistrationController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Card.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\ChequeNumeriqueDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\IbanUtil.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\EcheanceDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\DossierClient.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\ComplaintFormController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\SignUpController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\security\InputValidator.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\service\CardService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\DigitalChequeDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Echeance.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\CreditDashboardDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\MainApp.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\LoginController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\AdminCreditDashboardController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\DossierClientDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\ComplaintResponseDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\AdminComplaintsController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\security\LoginAttemptTracker.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\AdminDashboardController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\dao\CreditApplicationDAO.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\OtpVerificationController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\Complaint.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\TableDiag.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\ImageUtil.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\SmartScannerController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\DigitalCheque.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\ForgotPasswordController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\utils\DigitalSignatureUtil.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\AdminDigitalChequeController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\AdminStatisticsController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\service\ScannerService.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\security\PasswordValidator.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\security\RoleGuard.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\DigitalRedemptionController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\model\ComplaintAttachment.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\UserCreditDashboardController.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\module-info.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\security\InputSanitizer.java
+C:\Users\tasni\OneDrive\Desktop\EspritWallet - Copy with face recognition integration\src\main\java\com\espritwallet\controller\ChequeController.java
